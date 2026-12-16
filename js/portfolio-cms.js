@@ -85,6 +85,31 @@
       const homeAchievements = gridAfter("Achievements");
       if (homeAchievements && Array.isArray(data.achievements)) { homeAchievements.replaceChildren(); data.achievements.forEach(item => homeAchievements.appendChild(card(item.title, item.description, item.icon))); }
     }
+    const aboutStats = $(".stats-grid");
+    if (aboutStats) {
+      aboutStats.replaceChildren();
+      [
+        [txt(data.profile?.cgpa || ""), "CGPA"],
+        [String((data.internships || []).length), "Internships"],
+        [String((data.certifications || []).length), "Certifications & Courses"],
+        [String((data.projects || []).length), "Major Projects"],
+        [String((data.achievements || []).length), "Awards"],
+        [String((data.events || []).filter(x => x.type === "Conference").length), "Conference Entries"]
+      ].forEach(([value, label]) => {
+        const c = el("div", "stat-card");
+        c.appendChild(el("div", "stat-num", value));
+        c.appendChild(el("div", "stat-label", label));
+        aboutStats.appendChild(c);
+      });
+    }
+    const education = $(".edu-grid .edu-card");
+    if (education && data.profile) {
+      const name = $(".edu-name", education);
+      const details = $(".edu-detail", education);
+      if (name && data.profile.college) name.textContent = data.profile.college;
+      if (details[0] && data.profile.degree) details[0].textContent = data.profile.degree;
+      if (details[1] && data.profile.cgpa) details[1].textContent = "CGPA: " + data.profile.cgpa + " / 10 · Coimbatore, Tamil Nadu";
+    }
     const aboutInternships = $(".intern-grid");
     if (aboutInternships && Array.isArray(data.internships)) {
       aboutInternships.replaceChildren();
