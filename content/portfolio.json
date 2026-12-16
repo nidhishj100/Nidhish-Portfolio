@@ -1,0 +1,184 @@
+{
+  "profile": {
+    "name": "Nidhish J",
+    "headline": "Computer Science Engineering Student | Full Stack Developer",
+    "tagline": "Computer Science Engineering student at Dhanalakshmi Srinivasan College of Engineering, Coimbatore — building across Full Stack Development, Artificial Intelligence, Cloud Computing, and UI/UX Design.",
+    "photo": "/nidhish-profile.jpg",
+    "resume_url": "https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing",
+    "currently_learning": "Full Stack Development",
+    "college": "Dhanalakshmi Srinivasan College of Engineering, Coimbatore",
+    "degree": "B.E. Computer Science and Engineering",
+    "graduation_year": "2028",
+    "cgpa": "8.0"
+  },
+  "stats": [
+    {
+      "value": "8.0",
+      "label": "CGPA"
+    },
+    {
+      "value": "6",
+      "label": "Internships"
+    },
+    {
+      "value": "25+",
+      "label": "Certifications"
+    },
+    {
+      "value": "2",
+      "label": "Live Projects"
+    },
+    {
+      "value": "2028",
+      "label": "Graduation"
+    }
+  ],
+  "domains": [
+    {
+      "title": "AI & Machine Learning",
+      "icon": "🧠",
+      "description": "Exploring intelligent systems and ML fundamentals, from predictive models to AI-assisted automation."
+    },
+    {
+      "title": "IoT & Edge Computing",
+      "icon": "🌐",
+      "description": "Designing sensor networks, microcontroller pipelines, and live cloud-connected monitoring dashboards."
+    },
+    {
+      "title": "Full Stack Development",
+      "icon": "💻",
+      "description": "Building end-to-end web platforms with HTML, CSS, JavaScript, Java, and Python — UI through to backend logic."
+    }
+  ],
+  "projects": [
+    {
+      "title": "SafeRx Prescription Verifier",
+      "icon": "💊",
+      "image": "/saferx-project.jpg",
+      "description": "An IBM-supported healthcare project designed to assist in validating and verifying medical prescriptions, reduce errors, improve patient safety, and streamline clinical workflows.",
+      "status": "Completed",
+      "technologies": [
+        "IBM",
+        "Healthcare",
+        "Web Application",
+        "AI"
+      ],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "title": "Deforestation Detection Website",
+      "icon": "🌳",
+      "image": "/deforestation-project.jpg",
+      "description": "A web-based environmental monitoring platform developed to identify and analyze deforestation activities and increase environmental awareness through data-driven visuals.",
+      "status": "Completed",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Environmental Monitoring"
+      ],
+      "github_url": "",
+      "live_url": ""
+    }
+  ],
+  "internships": [
+    {
+      "role": "Project Data Management Intern",
+      "organization": "IGEN",
+      "duration": "1 Year",
+      "description": "Supported structured and unstructured dataset processing, database integrity, and efficient asset retrieval."
+    },
+    {
+      "role": "UI/UX Design Intern",
+      "organization": "Shrishti Campus, Technopark",
+      "duration": "15 Days",
+      "description": "Created wireframes and interactive mobile prototypes using Figma."
+    },
+    {
+      "role": "AI & Robotics Intern",
+      "organization": "Robomatic, Coimbatore",
+      "duration": "2025–Present",
+      "description": "Explored machine-learning integration with autonomous robotic hardware and automation applications."
+    },
+    {
+      "role": "Internet of Things (IoT) Intern",
+      "organization": "MindfulAI Technologies",
+      "duration": "July 2025",
+      "description": "Worked with microcontroller architectures, sensor networks, and cloud-based monitoring dashboards."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "First Prize – Paper Presentation",
+      "icon": "🥇",
+      "description": "Deforestation Detection using Google Earth Engine at JCT College of Engineering, Coimbatore."
+    },
+    {
+      "title": "Poster Presentation Award",
+      "icon": "🏆",
+      "description": "Recognized for an innovative technical presentation and project demonstration."
+    },
+    {
+      "title": "Rajya Puraskar Award",
+      "icon": "🧭",
+      "description": "Awarded by the Governor of Kerala for scouting, leadership, and community service."
+    },
+    {
+      "title": "Pinnacle Award",
+      "icon": "🏅",
+      "description": "Recognized as Best Organizer for leadership and event management."
+    },
+    {
+      "title": "True Blue Award",
+      "icon": "⭐",
+      "description": "Awarded for dedication, discipline, and contribution to institutional activities."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "items": [
+        "Python",
+        "Java",
+        "C",
+        "JavaScript"
+      ]
+    },
+    {
+      "category": "Web Development",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Django"
+      ]
+    },
+    {
+      "category": "Databases & Cloud",
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "Cloud Computing"
+      ]
+    },
+    {
+      "category": "Tools & Design",
+      "items": [
+        "GitHub",
+        "Figma",
+        "WordPress"
+      ]
+    }
+  ],
+  "certifications": [],
+  "events": [],
+  "contact": {
+    "email": "nidhishj100@gmail.com",
+    "phone": "+91 6282350214",
+    "location": "India",
+    "github": "https://github.com/nidhishj100",
+    "linkedin": "https://www.linkedin.com/in/nidhishj100",
+    "resume_url": "https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing"
+  }
+}
