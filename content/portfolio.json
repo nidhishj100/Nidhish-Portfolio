@@ -1,15 +1,15 @@
 {
   "profile": {
     "name": "Nidhish J",
-    "headline": "Computer Science Engineering Student | Full Stack Developer",
-    "tagline": "Computer Science Engineering student at Dhanalakshmi Srinivasan College of Engineering, Coimbatore — building across Full Stack Development, Artificial Intelligence, Cloud Computing, and UI/UX Design.",
-    "photo": "/nidhish-profile.jpg",
-    "resume_url": "https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing",
-    "currently_learning": "Full Stack Development",
-    "college": "Dhanalakshmi Srinivasan College of Engineering, Coimbatore",
     "degree": "B.E. Computer Science and Engineering",
     "graduation_year": "2028",
-    "cgpa": "8.0"
+    "tagline": "Computer Science Engineering student at Dhanalakshmi Srinivasan College of Engineering, Coimbatore — building across Full Stack Development, Artificial Intelligence, Cloud Computing, and UI/UX Design.",
+    "photo": "/nidhish-profile.jpg",
+    "headline": "Computer Science Engineering Student | Full Stack Developer",
+    "cgpa": "8.0",
+    "college": "Dhanalakshmi Srinivasan College of Engineering, Coimbatore",
+    "currently_learning": "Full Stack Development",
+    "resume_url": "https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing"
   },
   "stats": [
     {
@@ -84,6 +84,20 @@
   ],
   "internships": [
     {
+      "role": "Intelligent Prompt Optimization Intern",
+      "organization": "Next Skill Technology",
+      "duration": "16 Dec 2026 – 2 Jan 2027",
+      "description": "Currently undertaking an internship focused on intelligent prompt optimization, prompt engineering techniques, and improving the quality, accuracy, and effectiveness of AI-generated responses.",
+      "status": "In Progress"
+    },
+    {
+      "role": "Full Stack Web Development Intern",
+      "organization": "Interncircle",
+      "duration": "12 Dec 2026 – 12 Jan 2027",
+      "description": "Currently undertaking a one-month internship focused on full-stack web development, including frontend and backend technologies and the development of responsive web applications.",
+      "status": "In Progress"
+    },
+    {
       "role": "Full Stack Engineer Intern",
       "organization": "Make Academy – Pulan AI",
       "duration": "June 2026",
@@ -118,20 +132,6 @@
       "organization": "MindfulAI Technologies",
       "duration": "Jul 2025",
       "description": "Designed IoT automation systems using microcontroller architectures, sensor networks, and live cloud-based monitoring dashboards."
-    },
-    {
-      "role": "Full Stack Web Development Intern",
-      "organization": "Interncircle",
-      "duration": "12 Dec 2026 – 12 Jan 2027",
-      "description": "Currently undertaking a one-month internship focused on full-stack web development, including frontend and backend technologies and the development of responsive web applications.",
-      "status": "In Progress"
-    },
-    {
-      "role": "Intelligent Prompt Optimization Intern",
-      "organization": "Next Skill Technology",
-      "duration": "16 Dec 2026 – 2 Jan 2027",
-      "description": "Currently undertaking an internship focused on intelligent prompt optimization, prompt engineering techniques, and improving the quality, accuracy, and effectiveness of AI-generated responses.",
-      "status": "In Progress"
     }
   ],
   "achievements": [
