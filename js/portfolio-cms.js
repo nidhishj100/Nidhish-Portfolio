@@ -145,10 +145,20 @@
           certs.appendChild(c);
         });
       }
-      const events = gridAfter("Conferences & Research");
-      if (events && Array.isArray(data.events)) {
-        events.replaceChildren();
-        data.events.forEach(item => events.appendChild(card(item.title, item.description || item.type, "🌍")));
+      const eventSections = [
+        { heading: "Conferences & Research", types: ["Conference"], icon: "🌍" },
+        { heading: "Workshops & FDP", types: ["Workshop", "FDP"], icon: "💻" },
+        { heading: "Hackathons", types: ["Hackathon"], icon: "🚀" }
+      ];
+      if (Array.isArray(data.events)) {
+        eventSections.forEach(section => {
+          const grid = gridAfter(section.heading);
+          if (!grid) return;
+          grid.replaceChildren();
+          data.events.filter(item => section.types.includes(item.type)).forEach(item => {
+            grid.appendChild(card(item.title, item.description || "", section.icon));
+          });
+        });
       }
     }
 
