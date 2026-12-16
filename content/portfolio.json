@@ -17,12 +17,12 @@
       "label": "CGPA"
     },
     {
-      "value": "6",
+      "value": "8",
       "label": "Internships"
     },
     {
-      "value": "10+",
-      "label": "Certifications"
+      "value": "12+",
+      "label": "Certifications & Courses"
     },
     {
       "value": "2",
@@ -118,6 +118,18 @@
       "organization": "MindfulAI Technologies",
       "duration": "Jul 2025",
       "description": "Designed IoT automation systems using microcontroller architectures, sensor networks, and live cloud-based monitoring dashboards."
+    },
+    {
+      "role": "Full Stack Web Development Intern",
+      "organization": "Interncircle",
+      "duration": "12 Dec 2026 – 12 Jan 2027",
+      "description": "Currently undertaking a one-month internship focused on full-stack web development, including frontend and backend technologies and the development of responsive web applications."
+    },
+    {
+      "role": "Intelligent Prompt Optimization Intern",
+      "organization": "Next Skill Technology",
+      "duration": "16 Dec 2026 – 2 Jan 2027",
+      "description": "Currently undertaking an internship focused on intelligent prompt optimization, prompt engineering techniques, and improving the quality, accuracy, and effectiveness of AI-generated responses."
     }
   ],
   "achievements": [
@@ -233,6 +245,26 @@
       "title": "TCS iON Communication Skills",
       "provider": "TCS iON",
       "description": "Professional communication, presentation and workplace readiness."
+    },
+    {
+      "title": "Python Regular Expressions",
+      "provider": "Coursera",
+      "description": "Coursework covering regular expressions and text processing techniques in Python."
+    },
+    {
+      "title": "Java Programming",
+      "provider": "LearnQuest",
+      "description": "Coursework covering Java programming fundamentals and application development."
+    },
+    {
+      "title": "Django & PostgreSQL",
+      "provider": "Udemy",
+      "description": "Practical learning in web application development with Django and PostgreSQL."
+    },
+    {
+      "title": "HTML, CSS & WordPress",
+      "provider": "Udemy",
+      "description": "Coursework covering website structure, styling, and WordPress-based web development."
     }
   ],
   "events": [
