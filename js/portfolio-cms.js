@@ -23,6 +23,18 @@
       if (description) c.appendChild(el("p", "", description));
       return c;
     };
+    const imageCard = item => {
+      const c = card(item.title, item.description, item.icon);
+      if (item.image) {
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.title ? txt(item.title) + " certificate or achievement proof" : "Achievement proof";
+        img.loading = "lazy";
+        img.style.cssText = "display:block;width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin:0 0 16px;background:rgba(255,255,255,.04);";
+        c.insertBefore(img, c.firstChild);
+      }
+      return c;
+    };
 
     if (data.profile) {
       const p = data.profile;
@@ -83,7 +95,7 @@
       const experienceSubtitle = experienceHeading && experienceHeading.nextElementSibling;
       if (experienceSubtitle && experienceSubtitle.classList.contains("section-subtitle")) experienceSubtitle.textContent = `${(data.internships || []).length} internships across full stack, AI, IoT, design, and data — building practical experience across different areas of technology.`;
       const homeAchievements = gridAfter("Achievements");
-      if (homeAchievements && Array.isArray(data.achievements)) { homeAchievements.replaceChildren(); data.achievements.forEach(item => homeAchievements.appendChild(card(item.title, item.description, item.icon))); }
+      if (homeAchievements && Array.isArray(data.achievements)) { homeAchievements.replaceChildren(); data.achievements.forEach(item => homeAchievements.appendChild(imageCard(item))); }
     }
     const aboutStats = $(".stats-grid");
     if (aboutStats) {
@@ -162,7 +174,7 @@
       const awards = gridAfter("Awards & Achievements");
       if (awards && Array.isArray(data.achievements)) {
         awards.replaceChildren();
-        data.achievements.forEach(item => awards.appendChild(card(item.title, item.description, item.icon)));
+        data.achievements.forEach(item => awards.appendChild(imageCard(item)));
       }
       const certs = gridAfter("Professional Certifications");
       if (certs && Array.isArray(data.certifications)) {
