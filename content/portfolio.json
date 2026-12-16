@@ -21,12 +21,12 @@
       "label": "Internships"
     },
     {
-      "value": "25+",
+      "value": "10+",
       "label": "Certifications"
     },
     {
       "value": "2",
-      "label": "Live Projects"
+      "label": "Projects"
     },
     {
       "value": "2028",
@@ -54,8 +54,8 @@
     {
       "title": "SafeRx Prescription Verifier",
       "icon": "💊",
-      "image": "/saferx-project.jpg",
-      "description": "An IBM-supported healthcare project designed to assist in validating and verifying medical prescriptions, reduce errors, improve patient safety, and streamline clinical workflows.",
+      "image": "",
+      "description": "SafeRx is an IBM-supported healthcare project designed to assist in validating and verifying medical prescriptions. The system aims to reduce prescription errors, improve patient safety, and streamline healthcare workflows through intelligent verification mechanisms.",
       "status": "Completed",
       "technologies": [
         "IBM",
@@ -69,8 +69,8 @@
     {
       "title": "Deforestation Detection Website",
       "icon": "🌳",
-      "image": "/deforestation-project.jpg",
-      "description": "A web-based environmental monitoring platform developed to identify and analyze deforestation activities and increase environmental awareness through data-driven visuals.",
+      "image": "",
+      "description": "A web-based environmental monitoring platform developed to identify and analyze deforestation activities. The project focuses on increasing environmental awareness and providing a digital solution for tracking forest degradation.",
       "status": "Completed",
       "technologies": [
         "HTML",
@@ -84,28 +84,40 @@
   ],
   "internships": [
     {
-      "role": "Project Data Management Intern",
-      "organization": "IGEN",
-      "duration": "1 Year",
-      "description": "Supported structured and unstructured dataset processing, database integrity, and efficient asset retrieval."
+      "role": "Full Stack Engineer Intern",
+      "organization": "Make Academy – Pulan AI",
+      "duration": "June 2026",
+      "description": "Developed and optimized web platform architectures using modern full-stack components and secure API state management pipelines."
+    },
+    {
+      "role": "Unity Game Development Intern",
+      "organization": "Fusion VR, Coimbatore",
+      "duration": "June 2026",
+      "description": "Built interactive 3D environments and game mechanics using Unity Engine and C# scripting for immersive VR experiences."
+    },
+    {
+      "role": "Data Management Intern",
+      "organization": "Institution of Green Engineers (IGEN)",
+      "duration": "Jan 2026 – Dec 2026",
+      "description": "Streamlined structured and unstructured dataset processing to aid database integrity constraints and rapid asset retrieval."
     },
     {
       "role": "UI/UX Design Intern",
       "organization": "Shrishti Campus, Technopark",
-      "duration": "15 Days",
-      "description": "Created wireframes and interactive mobile prototypes using Figma."
+      "duration": "Dec 2025",
+      "description": "Engineered mid-to-high fidelity wireframes and interactive mobile layout prototypes using Figma."
     },
     {
-      "role": "AI & Robotics Intern",
-      "organization": "Robomatic, Coimbatore",
-      "duration": "2025–Present",
-      "description": "Explored machine-learning integration with autonomous robotic hardware and automation applications."
+      "role": "AI with Robotics Intern",
+      "organization": "Robomatiic",
+      "duration": "Aug 2025",
+      "description": "Integrated ML algorithms with autonomous robotic hardware to develop intelligent automation pipelines and obstacle evasion maps."
     },
     {
       "role": "Internet of Things (IoT) Intern",
       "organization": "MindfulAI Technologies",
-      "duration": "July 2025",
-      "description": "Worked with microcontroller architectures, sensor networks, and cloud-based monitoring dashboards."
+      "duration": "Jul 2025",
+      "description": "Designed IoT automation systems using microcontroller architectures, sensor networks, and live cloud-based monitoring dashboards."
     }
   ],
   "achievements": [
@@ -115,14 +127,14 @@
       "description": "Deforestation Detection using Google Earth Engine at JCT College of Engineering, Coimbatore."
     },
     {
-      "title": "Poster Presentation Award",
+      "title": "Third Prize – Poster Presentation",
       "icon": "🏆",
-      "description": "Recognized for an innovative technical presentation and project demonstration."
+      "description": "Recognized for an innovative technical poster presentation and project demonstration."
     },
     {
       "title": "Rajya Puraskar Award",
       "icon": "🧭",
-      "description": "Awarded by the Governor of Kerala for scouting, leadership, and community service."
+      "description": "Received the Governor's Scouts and Guides Rajya Puraskar Award for outstanding leadership and community service."
     },
     {
       "title": "Pinnacle Award",
@@ -139,40 +151,132 @@
     {
       "category": "Programming Languages",
       "items": [
-        "Python",
         "Java",
-        "C",
+        "Python",
+        "C Programming",
         "JavaScript"
       ]
     },
     {
       "category": "Web Development",
       "items": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Django"
+        "HTML5",
+        "CSS3",
+        "JavaScript"
       ]
     },
     {
-      "category": "Databases & Cloud",
+      "category": "Emerging Technologies",
       "items": [
-        "PostgreSQL",
-        "MongoDB",
-        "Cloud Computing"
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "Internet of Things (IoT)"
       ]
     },
     {
-      "category": "Tools & Design",
+      "category": "Design & Tools",
       "items": [
-        "GitHub",
+        "UI/UX Design",
         "Figma",
-        "WordPress"
+        "GitHub",
+        "IBM Cloud",
+        "VS Code"
+      ]
+    },
+    {
+      "category": "Currently Learning",
+      "items": [
+        "Full Stack Development",
+        "Cloud Technologies",
+        "AI Applications",
+        "Software Engineering Practices"
       ]
     }
   ],
-  "certifications": [],
-  "events": [],
+  "certifications": [
+    {
+      "title": "AWS Academy Cloud Foundations",
+      "provider": "AWS Academy",
+      "description": "Cloud computing fundamentals, networking, virtualization and AWS core services."
+    },
+    {
+      "title": "NPTEL Cloud Computing",
+      "provider": "NPTEL",
+      "description": "Course covering cloud architecture and distributed systems. Score: 52%."
+    },
+    {
+      "title": "CS50 Mobile App Development",
+      "provider": "Harvard University / edX",
+      "description": "React Native mobile application development."
+    },
+    {
+      "title": "Google Cloud Platform Architecture",
+      "provider": "Google Cloud",
+      "description": "Trust, security and architecture principles in Google Cloud environments."
+    },
+    {
+      "title": "Google Data Analytics",
+      "provider": "Google / Coursera",
+      "description": "Foundations of data analytics through the Google Coursera professional program."
+    },
+    {
+      "title": "MongoDB Developer Path",
+      "provider": "MongoDB",
+      "description": "Database design, aggregation pipelines and application integration."
+    },
+    {
+      "title": "Infosys Springboard – Data Science",
+      "provider": "Infosys Springboard",
+      "description": "Fundamentals of data science, analytics and machine learning."
+    },
+    {
+      "title": "TCS iON Communication Skills",
+      "provider": "TCS iON",
+      "description": "Professional communication, presentation and workplace readiness."
+    }
+  ],
+  "events": [
+    {
+      "title": "International Conference",
+      "type": "Conference",
+      "description": "Presented and participated in discussions on Emerging Trends in Artificial Intelligence."
+    },
+    {
+      "title": "National Conference",
+      "type": "Conference",
+      "description": "Participated in technical conference sessions and research presentations."
+    },
+    {
+      "title": "Research Presentations",
+      "type": "Conference",
+      "description": "Presented technical ideas, AI solutions and project findings."
+    },
+    {
+      "title": "NIT Calicut Workshop",
+      "type": "Workshop",
+      "description": "Cloud Computing Workshop conducted by NIT Calicut."
+    },
+    {
+      "title": "Agentic AI Workshop",
+      "type": "Workshop",
+      "description": "Government Model Engineering College, Kochi, in association with IISc Bangalore."
+    },
+    {
+      "title": "Cyber Security FDP",
+      "type": "FDP",
+      "description": "Faculty Development Program conducted through ICT Academy initiatives."
+    },
+    {
+      "title": "DSCE Hackathon",
+      "type": "Hackathon",
+      "description": "Participated in an innovation-driven hackathon focused on solving real-world challenges."
+    },
+    {
+      "title": "Technical Innovation Challenge",
+      "type": "Hackathon",
+      "description": "Collaborated with teams to design and develop technology solutions."
+    }
+  ],
   "contact": {
     "email": "nidhishj100@gmail.com",
     "phone": "+91 6282350214",
