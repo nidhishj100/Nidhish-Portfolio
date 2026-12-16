@@ -65,7 +65,6 @@ collections:
               - { label: Organization, name: organization, widget: string }
               - { label: Duration, name: duration, widget: string, required: false }
               - { label: Status, name: status, widget: string, required: false }
-              - { label: Status, name: status, widget: string, required: false }
               - { label: Description, name: description, widget: text }
               - { label: Organization Logo, name: logo, widget: image, required: false }
           - label: Awards & Achievements
