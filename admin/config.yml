@@ -97,10 +97,8 @@ collections:
             fields:
               - { label: Event Title, name: title, widget: string }
               - { label: Type, name: type, widget: select, options: [Conference, Workshop, FDP, Hackathon, Other] }
-              - { label: Description, name: description, widget: text, required: false }
               - { label: Organizer, name: organizer, widget: string, required: false }
               - { label: Date, name: date, widget: string, required: false }
-              - { label: Description, name: description, widget: text, required: false }
               - { label: Proof / Event Image, name: image, widget: image, required: false }
           - label: Contact & Social Links
             name: contact
