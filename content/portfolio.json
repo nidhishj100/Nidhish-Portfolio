@@ -80,6 +80,16 @@
       ],
       "github_url": "",
       "live_url": ""
+    },
+    {
+      "title": "AR Medicinal Plant Identifier – Healthcare App",
+      "icon": "🪴",
+      "description": "As an Assistant Project Developer, built an AR app recognizing plant images and rendering 3D models with healthcare info",
+      "status": "Completed ",
+      "technologies": [
+        "Unity, Vigoria Engine , C#"
+      ],
+      "image": "/uploads/photo-output.jpeg"
     }
   ],
   "internships": [
