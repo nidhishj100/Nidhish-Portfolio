@@ -1,464 +1,963 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Nidhish J</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* ── About page specific styles ── */
-        .about-intro-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .avatar-circle {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #fff;
-            flex-shrink: 0;
-        }
+  <title>About Me | Nidhish J</title>
+  <meta name="description" content="Get to know Nidhish J — Computer Science Engineering student, developer and technology enthusiast.">
 
-        .interest-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 1rem;
-        }
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        .tag {
-            font-size: 11px;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            letter-spacing: .02em;
-        }
+  <style>
+    /* ABOUT PAGE — MATCHES THE EXISTING PORTFOLIO THEME */
 
-        /* ── Stats grid ── */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
+    .about-page {
+      --about-line: var(--border, rgba(255,255,255,.1));
+      --about-panel: var(--card, rgba(255,255,255,.035));
+      --about-text: var(--text, #f2f5ff);
+      --about-muted: var(--muted, #9ba7bd);
+      --about-cyan: var(--accent, #00e5ff);
+      --about-purple: var(--accent2, #a78bfa);
+    }
 
-        .stat-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 1.25rem 1rem;
-            text-align: center;
-            transition: transform 0.2s, border-color 0.2s;
-        }
+    .about-page main {
+      overflow: hidden;
+    }
 
-        .stat-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
+    .about-page .container {
+      max-width: 1160px;
+    }
 
-        .stat-num {
-            font-size: 2rem;
-            font-weight: 700;
-            font-family: 'Space Grotesk', sans-serif;
-            color: var(--accent);
-            line-height: 1.1;
-        }
+    .about-page .navbar {
+      z-index: 100;
+    }
 
-        .stat-label {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 6px;
-        }
+    /* PAGE INTRO */
 
-        /* ── Education ── */
-        .edu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
+    .about-hero {
+      position: relative;
+      padding: 100px 0 75px;
+      isolation: isolate;
+    }
 
-        .edu-card {
-            border-left: 3px solid var(--accent);
-            padding-left: 1.25rem;
-        }
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      top: -230px;
+      right: -180px;
+      background: radial-gradient(circle, var(--glow2, rgba(130,80,255,.15)), transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
 
-        .edu-year {
-            font-size: 11px;
-            font-family: 'Space Grotesk', sans-serif;
-            color: var(--muted);
-            letter-spacing: .06em;
-            margin-bottom: 4px;
-        }
+    .about-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--about-cyan);
+      font: 12px 'Space Grotesk', sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
 
-        .edu-name {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
+    .about-eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--about-cyan);
+    }
 
-        .edu-detail {
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.6;
-        }
+    .about-heading {
+      max-width: 900px;
+      color: var(--about-text);
+      font: 800 clamp(45px, 7vw, 78px)/1.08 'Syne', sans-serif;
+      letter-spacing: -.055em;
+      margin: 0 0 25px;
+    }
 
-        /* ── Internships ── */
-        .intern-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 3rem;
-        }
+    .about-heading span {
+      background: linear-gradient(110deg, var(--about-cyan), var(--about-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .intern-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: 1.25rem;
-            transition: transform 0.2s, border-color 0.2s;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+    .about-lead {
+      max-width: 760px;
+      color: var(--about-muted);
+      font: 400 clamp(16px, 1.6vw, 19px)/1.9 'Poppins', sans-serif;
+    }
 
-        .intern-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
+    .about-lead strong {
+      color: var(--about-text);
+      font-weight: 600;
+    }
 
-        .intern-icon {
-            font-size: 1.6rem;
-            margin-bottom: 4px;
-        }
+    .about-hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 42px;
+      padding-top: 20px;
+      border-top: 1px solid var(--about-line);
+      color: var(--about-muted);
+      font: 12px 'Space Grotesk', sans-serif;
+    }
 
-        .intern-title {
-            font-size: 14px;
-            font-weight: 600;
-        }
+    .about-hero-bottom span:first-child {
+      color: var(--about-cyan);
+    }
 
-        .intern-org {
-            font-size: 12px;
-            color: var(--muted);
-        }
+    /* SHARED SECTION STRUCTURE */
 
-        .intern-date {
-            font-size: 11px;
-            font-family: 'Space Grotesk', sans-serif;
-            color: var(--accent);
-            opacity: 0.8;
-        }
+    .about-section {
+      padding: 65px 0;
+    }
 
-        .intern-desc {
-            font-size: 12.5px;
-            color: var(--muted);
-            line-height: 1.65;
-            margin-top: 4px;
-        }
+    .about-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
 
-        /* ── Mentors ── */
-        .mentor-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
+    .about-kicker {
+      color: var(--about-cyan);
+      font: 12px 'Space Grotesk', sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
 
-        .mentor-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-        }
+    .about-title {
+      color: var(--about-text);
+      font: 800 clamp(30px, 4vw, 43px)/1.15 'Syne', sans-serif;
+      letter-spacing: -.04em;
+      margin: 0;
+    }
 
-        .mentor-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+    .about-section-note {
+      max-width: 420px;
+      color: var(--about-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
 
-        .mentor-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
+    /* PROFILE STORY */
 
-        .mentor-name {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 3px;
-        }
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+    }
 
-        .mentor-role {
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.5;
-        }
+    .story-card,
+    .identity-card {
+      padding: 30px;
+      border: 1px solid var(--about-line);
+      border-radius: 17px;
+      background: var(--about-panel);
+    }
 
-        /* ── Leadership chips ── */
-        .leadership-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
+    .story-card p {
+      color: var(--about-muted);
+      font-size: 15px;
+      line-height: 1.95;
+      margin-bottom: 16px;
+    }
 
-        .leadership-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: 1.25rem;
-        }
+    .story-card p:last-child {
+      margin-bottom: 0;
+    }
 
-        .leadership-card h3 {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
+    .story-card strong {
+      color: var(--about-text);
+      font-weight: 600;
+    }
 
-        .leadership-card p {
-            font-size: 12.5px;
-            color: var(--muted);
-            line-height: 1.6;
-        }
+    .identity-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(145deg, var(--about-panel), rgba(0,229,255,.045));
+    }
 
-        /* ── Section heading ── */
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
-            font-size: 15px;
-            font-weight: 600;
-            font-family: 'Space Grotesk', sans-serif;
-        }
+    .identity-label {
+      color: var(--about-muted);
+      font: 11px 'Space Grotesk', sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
 
-        .section-heading::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: rgba(255,255,255,0.08);
-        }
+    .identity-value {
+      color: var(--about-text);
+      font: 700 20px 'Syne', sans-serif;
+      margin-top: 7px;
+      line-height: 1.4;
+    }
 
-        /* ── Career objective ── */
-        .objective-text {
-            font-size: 14px;
-            line-height: 1.9;
-            color: var(--muted);
-        }
-    </style>
+    .identity-divider {
+      height: 1px;
+      background: var(--about-line);
+    }
+
+    .identity-value.accent {
+      color: var(--about-cyan);
+    }
+
+    /* EDUCATION */
+
+    .education-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .education-card {
+      position: relative;
+      padding: 27px;
+      border: 1px solid var(--about-line);
+      border-radius: 16px;
+      background: var(--about-panel);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .education-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--about-cyan);
+    }
+
+    .education-date {
+      color: var(--about-cyan);
+      font: 11px 'Space Grotesk', sans-serif;
+      letter-spacing: .08em;
+      margin-bottom: 18px;
+    }
+
+    .education-card h3 {
+      color: var(--about-text);
+      font: 700 19px/1.45 'Syne', sans-serif;
+      margin-bottom: 9px;
+    }
+
+    .education-card p {
+      color: var(--about-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .education-result {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 8px 12px;
+      border: 1px solid var(--about-line);
+      border-radius: 7px;
+      color: var(--about-cyan);
+      font: 12px 'Space Grotesk', sans-serif;
+    }
+
+    /* EXPERIENCE TIMELINE */
+
+    .timeline {
+      position: relative;
+      margin-left: 7px;
+      padding-left: 30px;
+      border-left: 1px solid var(--about-line);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 30px 12px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--about-cyan);
+      border-radius: 50%;
+      background: var(--bg, #080d1a);
+      box-shadow: 0 0 13px rgba(0,229,255,.25);
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .timeline-item h3 {
+      color: var(--about-text);
+      font: 700 18px 'Syne', sans-serif;
+    }
+
+    .timeline-date {
+      color: var(--about-cyan);
+      font: 11px 'Space Grotesk', sans-serif;
+      white-space: nowrap;
+    }
+
+    .timeline-org {
+      color: var(--about-purple);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      max-width: 720px;
+      color: var(--about-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .current-label {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: rgba(34,197,94,.1);
+      color: #4ade80;
+      font: 10px 'Space Grotesk', sans-serif;
+    }
+
+    /* LEADERSHIP */
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .leadership-card {
+      padding: 24px;
+      border: 1px solid var(--about-line);
+      border-radius: 15px;
+      background: var(--about-panel);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+
+    .leadership-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--about-purple);
+    }
+
+    .leadership-index {
+      color: var(--about-purple);
+      font: 11px 'Space Grotesk', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .leadership-card h3 {
+      color: var(--about-text);
+      font: 700 18px 'Syne', sans-serif;
+      margin-bottom: 9px;
+    }
+
+    .leadership-card p {
+      color: var(--about-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* PERSONAL APPROACH */
+
+    .approach-card {
+      padding: clamp(27px, 5vw, 48px);
+      border: 1px solid var(--about-line);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 0%, var(--glow2, rgba(130,80,255,.12)), transparent 40%),
+        var(--about-panel);
+    }
+
+    .approach-card h2 {
+      max-width: 700px;
+      color: var(--about-text);
+      font: 800 clamp(28px, 4vw, 42px)/1.2 'Syne', sans-serif;
+      letter-spacing: -.04em;
+      margin-bottom: 16px;
+    }
+
+    .approach-card p {
+      max-width: 750px;
+      color: var(--about-muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .approach-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .approach-values span {
+      padding: 9px 13px;
+      border: 1px solid var(--about-line);
+      border-radius: 7px;
+      color: var(--about-cyan);
+      font: 12px 'Space Grotesk', sans-serif;
+    }
+
+    /* FOOTER */
+
+    .about-page .footer {
+      margin-top: 20px;
+    }
+
+    /* REVEAL ANIMATION */
+
+    .about-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .about-reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .about-hero {
+        padding: 75px 0 55px;
+      }
+
+      .story-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .leadership-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-section-head {
+        display: block;
+      }
+
+      .about-section-note {
+        margin-top: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-hero {
+        padding: 55px 0 40px;
+      }
+
+      .about-heading {
+        font-size: clamp(43px, 12vw, 62px);
+      }
+
+      .about-section {
+        padding: 45px 0;
+      }
+
+      .education-list,
+      .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card,
+      .identity-card,
+      .education-card {
+        padding: 22px;
+      }
+
+      .timeline {
+        padding-left: 22px;
+      }
+
+      .timeline-item::before {
+        left: -29px;
+      }
+
+      .timeline-item {
+        padding-left: 5px;
+      }
+
+      .timeline-top {
+        display: block;
+      }
+
+      .timeline-date {
+        display: block;
+        margin-top: 7px;
+      }
+
+      .about-hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
 </head>
-<body>
-    <canvas id="particles"></canvas>
 
-    <header class="navbar">
-        <div class="nav-container">
-            <h1 class="logo glow">Nidhish<span class="dot">J</span></h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html" class="active">About</a>
-                <a href="projects.html">Projects</a>
-                <a href="skills.html">Skills</a>
-                <a href="certifications.html">Certifications</a>
-                <a href="contact.html">Contact</a>
-            </nav>
+<body class="about-page">
+
+  <canvas id="particles"></canvas>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-container">
+
+      <h1 class="logo glow">Nidhish<span class="dot">J</span></h1>
+
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+        🌙
+      </button>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INTRODUCTION -->
+    <section class="about-hero">
+      <div class="container">
+
+        <div class="about-eyebrow about-reveal">
+          BEYOND THE CODE
         </div>
-    </header>
 
-    <main class="section">
-        <div class="container">
+        <h1 class="about-heading about-reveal">
+          More than a<br>
+          <span>computer science</span><br>
+          student.
+        </h1>
 
-            <!-- ── Page title ── -->
-            <h1 class="page-title">
-                <span class="number">02.</span> About Me
-            </h1>
+        <p class="about-lead about-reveal">
+          I'm <strong>Nidhish J</strong>, a Computer Science and Engineering
+          student who enjoys exploring technology, building practical
+          solutions and learning through real-world experiences.
+          I believe every project is an opportunity to understand
+          something new and create something useful.
+        </p>
 
-            <!-- ── Intro ── -->
-            <div class="pro-card about-intro-card">
-                <div class="avatar-circle">NJ</div>
-                <div>
-                    <h2 style="margin-bottom: 10px;">Hello, I'm Nidhish J 👋</h2>
-                    <p style="font-size: 14px; line-height: 1.9; color: var(--muted);">
-                        Second-year Computer Science Engineering student at Dhanalakshmi Srinivasan College of Engineering, graduating in 2028.
-                        I build things across the full stack — from IoT sensor pipelines to AI-powered web apps —
-                        and enjoy presenting research as much as writing code.
-                    </p>
-                    <div class="interest-tags">
-                        <span class="tag" style="background: rgba(56,139,253,0.15); color: #58a6ff;">Full Stack Dev</span>
-                        <span class="tag" style="background: rgba(188,140,255,0.15); color: #d2a8ff;">AI / ML</span>
-                        <span class="tag" style="background: rgba(63,185,80,0.15); color: #7ee787;">Cloud Computing</span>
-                        <span class="tag" style="background: rgba(255,166,77,0.15); color: #ffa64d;">IoT</span>
-                        <span class="tag" style="background: rgba(255,107,149,0.15); color: #ff6b95;">UI/UX Design</span>
-                    </div>
-                </div>
+        <div class="about-hero-bottom about-reveal">
+          <span>01 — A little about my journey</span>
+          <span>Coimbatore, India · Class of 2028</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MY STORY -->
+    <section class="about-section">
+      <div class="container">
+
+        <div class="about-section-head about-reveal">
+          <div>
+            <p class="about-kicker">THE PERSON BEHIND THE PROFILE</p>
+            <h2 class="about-title">My story.</h2>
+          </div>
+
+          <p class="about-section-note">
+            A combination of curiosity, practical learning
+            and a constant desire to improve.
+          </p>
+        </div>
+
+        <div class="story-layout">
+
+          <article class="story-card about-reveal">
+            <p>
+              My journey in technology is driven by curiosity.
+              I enjoy understanding how things work, experimenting
+              with new tools and turning concepts into working projects.
+            </p>
+
+            <p>
+              Through my academic work and internships, I have explored
+              <strong>web development, artificial intelligence,
+              robotics, IoT and immersive technologies.</strong>
+              Each experience has helped me see technology from
+              a different perspective.
+            </p>
+
+            <p>
+              Beyond development, I value communication, teamwork
+              and leadership. Participating in technical events,
+              presentations and student activities has helped me
+              grow both personally and professionally.
+            </p>
+          </article>
+
+          <aside class="identity-card about-reveal">
+
+            <div>
+              <div class="identity-label">Currently pursuing</div>
+              <div class="identity-value">B.E. Computer Science & Engineering</div>
             </div>
 
-            <!-- ── Stats ── -->
-            <div class="section-heading">📊 Quick Stats</div>
-            <div class="stats-grid">
-                <div class="stat-card"><div class="stat-num">7.6</div><div class="stat-label">CGPA (Sem 3)</div></div>
-                <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Internships</div></div>
-                <div class="stat-card"><div class="stat-num">25+</div><div class="stat-label">Certifications</div></div>
-                <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Major Projects</div></div>
-                <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Awards</div></div>
-                <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Research Talks</div></div>
+            <div class="identity-divider"></div>
+
+            <div>
+              <div class="identity-label">Institution</div>
+              <div class="identity-value">Dhanalakshmi Srinivasan College of Engineering</div>
             </div>
 
-            <!-- ── Education ── -->
-            <div class="section-heading">🎓 Education</div>
-            <div class="edu-grid">
-                <div class="pro-card edu-card">
-                    <div class="edu-year">AUG 2024 – DEC 2028</div>
-                    <div class="edu-name">Dhanalakshmi Srinivasan College of Engineering</div>
-                    <div class="edu-detail">B.E. in Computer Science & Engineering</div>
-                    <div class="edu-detail">CGPA: 7.6 / 10 &nbsp;·&nbsp; Coimbatore, Tamil Nadu</div>
-                </div>
-                <div class="pro-card edu-card">
-                    <div class="edu-year">2024</div>
-                    <div class="edu-name">Bhavan's Vidya Mandir</div>
-                    <div class="edu-detail">HSC — Mathematics & Computer Science</div>
-                    <div class="edu-detail">Score: 75% &nbsp;·&nbsp; Chithali, Palakkad, Kerala</div>
-                </div>
+            <div class="identity-divider"></div>
+
+            <div>
+              <div class="identity-label">Academic performance</div>
+              <div class="identity-value accent">8.0 / 10 CGPA</div>
             </div>
 
-            <!-- ── Internships ── -->
-            <div class="section-heading">💼 Internship Experience</div>
-            <div class="intern-grid">
+            <div class="identity-divider"></div>
 
-                <div class="intern-card">
-                    <div class="intern-icon">💻</div>
-                    <div class="intern-title">Full Stack Engineer Intern</div>
-                    <div class="intern-org">Make Academy – Pulan AI</div>
-                    <div class="intern-date">June 2026</div>
-                    <div class="intern-desc">Developed and optimized web platform architectures using modern full-stack components and secure API state management pipelines.</div>
-                </div>
-
-                <div class="intern-card">
-                    <div class="intern-icon">🎮</div>
-                    <div class="intern-title">Unity Game Development Intern</div>
-                    <div class="intern-org">Fusion VR, Coimbatore</div>
-                    <div class="intern-date">June 2026</div>
-                    <div class="intern-desc">Built interactive 3D environments and game mechanics using Unity Engine and C# scripting for immersive VR experiences.</div>
-                </div>
-
-                <div class="intern-card">
-                    <div class="intern-icon">🗄️</div>
-                    <div class="intern-title">Data Management Intern</div>
-                    <div class="intern-org">Institution of Green Engineers</div>
-                    <div class="intern-date">Jan 2026 – Dec 2026</div>
-                    <div class="intern-desc">Streamlined structured and unstructured dataset processing to aid database integrity constraints and rapid asset retrieval.</div>
-                </div>
-
-                <div class="intern-card">
-                    <div class="intern-icon">🎨</div>
-                    <div class="intern-title">UI/UX Design Intern</div>
-                    <div class="intern-org">Shrishti Campus, Technopark</div>
-                    <div class="intern-date">Dec 2025</div>
-                    <div class="intern-desc">Engineered mid-to-high fidelity wireframes and interactive mobile layout prototypes using Figma.</div>
-                </div>
-
-                <div class="intern-card">
-                    <div class="intern-icon">🤖</div>
-                    <div class="intern-title">AI with Robotics Intern</div>
-                    <div class="intern-org">Robomatiic</div>
-                    <div class="intern-date">Aug 2025</div>
-                    <div class="intern-desc">Integrated ML algorithms with autonomous robotic hardware to develop intelligent automation pipelines and obstacle evasion maps.</div>
-                </div>
-
-                <div class="intern-card">
-                    <div class="intern-icon">📡</div>
-                    <div class="intern-title">Internet of Things (IoT) Intern</div>
-                    <div class="intern-org">MindfulAI Technologies</div>
-                    <div class="intern-date">Jul 2025</div>
-                    <div class="intern-desc">Designed IoT automation systems using microcontroller architectures, sensor networks, and live cloud-based monitoring dashboards.</div>
-                </div>
-
+            <div>
+              <div class="identity-label">Expected graduation</div>
+              <div class="identity-value">2028</div>
             </div>
 
-            <!-- ── Leadership ── -->
-            <div class="section-heading">🏅 Leadership & Activities</div>
-            <div class="leadership-grid">
-                <div class="leadership-card">
-                    <h3>IGEN Volunteer</h3>
-                    <p>Active volunteer and donor member contributing to social and environmental initiatives.</p>
-                </div>
-                <div class="leadership-card">
-                    <h3>Rajyapuraskar Award</h3>
-                    <p>Received the Governor Scouts and Guides Award for outstanding leadership and community service.</p>
-                </div>
-                <div class="leadership-card">
-                    <h3>Technical Presenter</h3>
-                    <p>Presented research papers and posters at national and international conferences.</p>
-                </div>
-            </div>
-
-            <!-- ── Mentors ── -->
-            <div class="section-heading">🤝 Academic Mentors</div>
-            <div class="pro-card" style="margin-bottom: 3rem;">
-                <div class="mentor-list">
-
-                    <div class="mentor-item">
-                        <div class="mentor-avatar" style="background: rgba(56,139,253,0.15); color: #58a6ff;">BRK</div>
-                        <div>
-                            <div class="mentor-name">Dr. B. Rajesh Kumar</div>
-                            <div class="mentor-role">Professor & Head of Department, CSE<br>Academic leadership, professional guidance, and support in technical activities and career growth.</div>
-                        </div>
-                    </div>
-
-                    <div class="mentor-item">
-                        <div class="mentor-avatar" style="background: rgba(63,185,80,0.15); color: #7ee787;">SKV</div>
-                        <div>
-                            <div class="mentor-name">Mrs. Sruthy K V</div>
-                            <div class="mentor-role">Assistant Professor & Project Guide, CSE<br>Technical support, project supervision, and research guidance throughout academic projects.</div>
-                        </div>
-                    </div>
-
-                    <div class="mentor-item">
-                        <div class="mentor-avatar" style="background: rgba(255,166,77,0.15); color: #ffa64d;">MM</div>
-                        <div>
-                            <div class="mentor-name">Monica Murthy</div>
-                            <div class="mentor-role">Psychology Coach & Mentor<br>Confidence building, communication skills, leadership, and professional mindset development.</div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- ── Career Objective ── -->
-            <div class="section-heading">🎯 Career Objective</div>
-            <div class="pro-card" style="margin-bottom: 2rem;">
-                <p class="objective-text">
-                    My goal is to build innovative software solutions that solve real-world problems while continuously expanding
-                    my knowledge in Artificial Intelligence, Cloud Computing, and Full Stack Development.
-                    I aspire to contribute to impactful technology projects and grow into a skilled software engineer
-                    capable of creating scalable, user-centric applications.
-                </p>
-            </div>
+          </aside>
 
         </div>
-    </main>
+      </div>
+    </section>
 
-    <footer class="footer">
-        <p>&copy; 2026 Nidhish J | All Rights Reserved</p>
-    </footer>
+    <!-- EDUCATION -->
+    <section class="about-section">
+      <div class="container">
 
-    <script src="js/script.js"></script>
-    <script src="js/portfolio-cms.js"></script>
+        <div class="about-section-head about-reveal">
+          <div>
+            <p class="about-kicker">WHERE IT ALL STARTED</p>
+            <h2 class="about-title">Education.</h2>
+          </div>
+        </div>
+
+        <div class="education-list">
+
+          <article class="education-card about-reveal">
+            <div class="education-date">AUG 2024 — DEC 2028</div>
+
+            <h3>Dhanalakshmi Srinivasan College of Engineering</h3>
+
+            <p>
+              Bachelor of Engineering in Computer Science and Engineering
+              <br>
+              Coimbatore, Tamil Nadu
+            </p>
+
+            <span class="education-result">CGPA · 8.0 / 10</span>
+          </article>
+
+          <article class="education-card about-reveal">
+            <div class="education-date">COMPLETED · 2024</div>
+
+            <h3>Bhavan's Vidya Mandir Higher Secondary</h3>
+
+            <p>
+              Higher Secondary — Mathematics and Computer Science
+              <br>
+              Palakkad, Kerala
+            </p>
+
+            <span class="education-result">Score · 75%</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="about-section">
+      <div class="container">
+
+        <div class="about-section-head about-reveal">
+          <div>
+            <p class="about-kicker">LEARNING BY DOING</p>
+            <h2 class="about-title">Experience.</h2>
+          </div>
+
+          <p class="about-section-note">
+            Different environments, different technologies,
+            one continuous learning journey.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>Intelligent Prompt Optimization Intern</h3>
+              <span class="timeline-date">DEC 2026 – JAN 2027</span>
+            </div>
+            <div class="timeline-org">Next Skill Technology</div>
+            <p>
+              Exploring prompt optimization and practical applications
+              of AI through an internship experience.
+            </p>
+            <span class="current-label">IN PROGRESS</span>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>Full Stack Web Development Intern</h3>
+              <span class="timeline-date">DEC 2026 – JAN 2027</span>
+            </div>
+            <div class="timeline-org">Interncircle</div>
+            <p>
+              Developing practical exposure to full-stack web
+              development and application building.
+            </p>
+            <span class="current-label">IN PROGRESS</span>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>Full Stack Engineer Intern</h3>
+              <span class="timeline-date">JUNE 2026</span>
+            </div>
+            <div class="timeline-org">Make Academy – Pulan AI</div>
+            <p>
+              Gained practical exposure to full-stack engineering
+              and web application development.
+            </p>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>Unity Game Development Intern</h3>
+              <span class="timeline-date">JUNE 2026</span>
+            </div>
+            <div class="timeline-org">Fusion VR · Coimbatore</div>
+            <p>
+              Explored Unity-based development and interactive
+              3D experiences.
+            </p>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>Data Management Intern</h3>
+              <span class="timeline-date">JAN – DEC 2026</span>
+            </div>
+            <div class="timeline-org">Institution of Green Engineers (IGEN)</div>
+            <p>
+              Participating in data management activities as part
+              of an extended internship.
+            </p>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>UI/UX Design Intern</h3>
+              <span class="timeline-date">DEC 2025</span>
+            </div>
+            <div class="timeline-org">Shrishti Campus · Technopark</div>
+            <p>
+              Gained exposure to user interface design and
+              user experience concepts.
+            </p>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>AI with Robotics Intern</h3>
+              <span class="timeline-date">AUG 2025</span>
+            </div>
+            <div class="timeline-org">Robomatiic</div>
+            <p>
+              Explored artificial intelligence, robotics and
+              autonomous robotic applications.
+            </p>
+          </article>
+
+          <article class="timeline-item about-reveal">
+            <div class="timeline-top">
+              <h3>IoT Intern</h3>
+              <span class="timeline-date">JUL 2025</span>
+            </div>
+            <div class="timeline-org">MindfulAI Technologies Pvt. Ltd.</div>
+            <p>
+              Gained introductory practical experience in
+              Internet of Things technologies.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section class="about-section">
+      <div class="container">
+
+        <div class="about-section-head about-reveal">
+          <div>
+            <p class="about-kicker">OUTSIDE THE CLASSROOM</p>
+            <h2 class="about-title">Leadership & contribution.</h2>
+          </div>
+        </div>
+
+        <div class="leadership-grid">
+
+          <article class="leadership-card about-reveal">
+            <div class="leadership-index">01 / LEADERSHIP</div>
+            <h3>Class Representative</h3>
+            <p>
+              Serving as a student representative and supporting
+              communication and coordination within the class.
+            </p>
+          </article>
+
+          <article class="leadership-card about-reveal">
+            <div class="leadership-index">02 / COMMUNITY</div>
+            <h3>IGEN Talk4SDG</h3>
+            <p>
+              Contributing to student engagement and awareness
+              activities connected with the Sustainable Development Goals.
+            </p>
+          </article>
+
+          <article class="leadership-card about-reveal">
+            <div class="leadership-index">03 / STUDENT ACTIVITIES</div>
+            <h3>Former School Pupil Leader</h3>
+            <p>
+              Served as School Pupil Leader for three years,
+              developing teamwork, responsibility and coordination skills.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL APPROACH -->
+    <section class="about-section">
+      <div class="container">
+
+        <div class="approach-card about-reveal">
+          <p class="about-kicker">WHAT I BELIEVE IN</p>
+
+          <h2>Stay curious. Keep building. Make every experience count.</h2>
+
+          <p>
+            I want to grow into a software engineer who can combine
+            technical knowledge with thoughtful problem-solving.
+            My focus is on learning continuously, building useful
+            applications and contributing to teams that create
+            meaningful technology.
+          </p>
+
+          <div class="approach-values">
+            <span>Continuous Learning</span>
+            <span>Problem Solving</span>
+            <span>Teamwork</span>
+            <span>Innovation</span>
+            <span>Leadership</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-left">
+        <h2>Nidhish J<span class="dot">.</span></h2>
+        <p>Computer Science Engineering · Developer · Curious Builder</p>
+      </div>
+
+      <div class="footer-center">
+        <h4>Navigation</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="certifications.html">Certifications</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <h4>Say hello</h4>
+        <p>nidhishj100@gmail.com</p>
+        <p>India</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Nidhish J | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- EXISTING WEBSITE SCRIPT -->
+  <script src="js/script.js"></script>
+
+  <!-- ABOUT PAGE ANIMATION -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll(".about-reveal");
+
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach(element => element.classList.add("show"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      elements.forEach(element => observer.observe(element));
+    });
+  </script>
+
 </body>
 </html>
