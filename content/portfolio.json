@@ -52,12 +52,22 @@
   ],
   "projects": [
     {
+      "title": "VR Public Speaking & Interview Confidence Trainer",
+      "image": "/uploads/photo-output.jpeg",
+      "icon": "",
+      "description": "Building an immersive VR practice platform on Meta Quest simulating a live audience or interview panel for real confidence",
+      "status": "Completed ",
+      "technologies": [
+        "VR Meta Quest 3, Unity , C# , Blender"
+      ]
+    },
+    {
       "title": "AR Medicinal Plant Identifier – Healthcare App",
       "icon": "🪴",
       "description": "As an Assistant Project Developer, built an AR app recognizing plant images and rendering 3D models with healthcare info",
       "status": "Completed ",
       "technologies": [
-        "Unity, Vigoria Engine , C#"
+        "Unity, Vuforia Engine , C# , Blender"
       ],
       "image": "/uploads/photo-output.jpeg"
     },
@@ -90,16 +100,6 @@
       ],
       "github_url": "",
       "live_url": ""
-    },
-    {
-      "title": "VR Public Speaking & Interview Confidence Trainer",
-      "image": "/uploads/photo-output.jpeg",
-      "icon": "",
-      "description": "Building an immersive VR practice platform on Meta Quest simulating a live audience or interview panel for real confidence",
-      "status": "Completed ",
-      "technologies": [
-        "VR Meta Quest 3, Unity , C# , Blender"
-      ]
     }
   ],
   "internships": [
