@@ -1,236 +1,1132 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | Nidhish J</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>Let's Connect | Nidhish J</title>
+  <meta name="description" content="Connect with Nidhish J for internships, software development opportunities, collaborations and technical discussions.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --contact-bg: #080d1b;
+      --contact-panel: rgba(18, 27, 48, .78);
+      --contact-cyan: #55e7f4;
+      --contact-violet: #a78bfa;
+      --contact-muted: #a7b3c9;
+      --contact-border: rgba(139, 164, 205, .17);
+    }
+
+    body {
+      background: var(--contact-bg);
+      color: #f3f7ff;
+      font-family: "Space Grotesk", sans-serif;
+      overflow-x: hidden;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .55;
+    }
+
+    .navbar, main, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-page {
+      overflow: hidden;
+    }
+
+    .contact-wrap {
+      width: min(1160px, 91%);
+      margin: auto;
+    }
+
+    .contact-hero {
+      min-height: 650px;
+      padding: 100px 0 75px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border: 1px solid rgba(85, 231, 244, .25);
+      background: rgba(85, 231, 244, .07);
+      border-radius: 50px;
+      color: var(--contact-cyan);
+      font: 11px "DM Mono", monospace;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .status-light {
+      width: 8px;
+      height: 8px;
+      background: #62e9a8;
+      border-radius: 50%;
+      box-shadow: 0 0 13px #62e9a8;
+      animation: blink 1.7s infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(3.3rem, 7vw, 6.2rem);
+      line-height: .99;
+      letter-spacing: -4px;
+      margin: 27px 0 20px;
+      font-weight: 700;
+    }
+
+    .hero-title .gradient {
+      background: linear-gradient(100deg, var(--contact-cyan), #9a9cff 55%, #c5a4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      color: var(--contact-muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 21px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .3s ease;
+    }
+
+    .contact-btn.primary {
+      color: #07111c;
+      background: linear-gradient(110deg, var(--contact-cyan), #a4a5ff);
+      box-shadow: 0 8px 30px rgba(85, 231, 244, .18);
+    }
+
+    .contact-btn.secondary {
+      color: #eef3ff;
+      border: 1px solid var(--contact-border);
+      background: rgba(255,255,255,.035);
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(85, 231, 244, .2);
+    }
+
+    .hero-note {
+      margin-top: 26px;
+      color: #8290a9;
+      font: 11px "DM Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    /* Animated character scene */
+
+    .character-scene {
+      height: 440px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .scene-glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: rgba(90, 107, 255, .2);
+      filter: blur(75px);
+      border-radius: 50%;
+      animation: glowPulse 5s infinite alternate;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(119, 165, 255, .22);
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+    }
+
+    .orbit.one {
+      width: 340px;
+      height: 340px;
+    }
+
+    .orbit.two {
+      width: 420px;
+      height: 250px;
+      transform: rotate(-35deg);
+      animation-duration: 25s;
+      animation-direction: reverse;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--contact-cyan);
+      box-shadow: 0 0 18px var(--contact-cyan);
+      top: 42px;
+      left: 40px;
+    }
+
+    .robot {
+      width: 190px;
+      height: 210px;
+      position: relative;
+      z-index: 3;
+      animation: robotFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 35px rgba(0,0,0,.35));
+    }
+
+    .robot-antenna {
+      width: 5px;
+      height: 28px;
+      background: linear-gradient(var(--contact-cyan), #a78bfa);
+      position: absolute;
+      top: -16px;
+      left: 93px;
+      border-radius: 5px;
+    }
+
+    .robot-antenna::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: -5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--contact-cyan);
+      box-shadow: 0 0 20px var(--contact-cyan);
+    }
+
+    .robot-head {
+      position: absolute;
+      width: 170px;
+      height: 128px;
+      left: 10px;
+      top: 10px;
+      border-radius: 45px 45px 36px 36px;
+      background: linear-gradient(145deg, #d8faff, #8aa6d6 45%, #566b9f);
+      border: 3px solid rgba(255,255,255,.8);
+      box-shadow: inset -9px -10px 20px rgba(23,37,74,.35), 0 0 35px rgba(85,231,244,.25);
+    }
+
+    .robot-face {
+      position: absolute;
+      inset: 19px 15px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #0a1428, #162b48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 23px;
+    }
+
+    .robot-eye {
+      width: 17px;
+      height: 23px;
+      border-radius: 50%;
+      background: var(--contact-cyan);
+      box-shadow: 0 0 14px var(--contact-cyan);
+      animation: eyeBlink 4s infinite;
+    }
+
+    .robot-mouth {
+      position: absolute;
+      width: 25px;
+      height: 8px;
+      bottom: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-bottom: 3px solid #a5aaff;
+      border-radius: 50%;
+    }
+
+    .robot-ear {
+      position: absolute;
+      width: 14px;
+      height: 35px;
+      top: 56px;
+      background: #91a8d4;
+      border-radius: 8px;
+    }
+
+    .robot-ear.left { left: -1px; }
+    .robot-ear.right { right: -1px; }
+
+    .robot-body {
+      position: absolute;
+      width: 115px;
+      height: 73px;
+      left: 37px;
+      top: 143px;
+      border-radius: 25px 25px 35px 35px;
+      background: linear-gradient(145deg, #9bddea, #637eb2);
+      border: 2px solid rgba(255,255,255,.5);
+    }
+
+    .robot-body::after {
+      content: "N";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 700;
+      color: #162b48;
+    }
+
+    .robot-arm {
+      position: absolute;
+      top: 150px;
+      width: 22px;
+      height: 62px;
+      border-radius: 20px;
+      background: linear-gradient(#b7f5ff, #718ab8);
+      transform-origin: top;
+    }
+
+    .robot-arm.left {
+      left: 18px;
+      transform: rotate(24deg);
+    }
+
+    .robot-arm.right {
+      right: 15px;
+      transform: rotate(-25deg);
+      animation: wave 2s ease-in-out infinite;
+    }
+
+    .float-chip {
+      position: absolute;
+      z-index: 4;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(16, 28, 50, .9);
+      border: 1px solid var(--contact-border);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      color: #e7f1ff;
+      font: 12px "DM Mono", monospace;
+      backdrop-filter: blur(15px);
+      animation: chipFloat 5s ease-in-out infinite;
+    }
+
+    .float-chip span {
+      color: var(--contact-cyan);
+      margin-right: 7px;
+    }
+
+    .chip-a { top: 54px; left: 0; }
+    .chip-b { right: 0; top: 105px; animation-delay: -2s; }
+    .chip-c { bottom: 55px; left: 10px; animation-delay: -3s; }
+
+    .robot-caption {
+      position: absolute;
+      bottom: 3px;
+      color: #8290a9;
+      font: 10px "DM Mono", monospace;
+      letter-spacing: 2px;
+    }
+
+    /* Section headings */
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-kicker {
+      color: var(--contact-cyan);
+      font: 11px "DM Mono", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -1.5px;
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--contact-muted);
+      line-height: 1.8;
+      max-width: 650px;
+    }
+
+    /* Contact cards */
+
+    .channels-section {
+      padding: 55px 0 100px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .channel-card {
+      position: relative;
+      min-height: 210px;
+      padding: 27px;
+      overflow: hidden;
+      border: 1px solid var(--contact-border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(23,35,61,.9), rgba(12,20,38,.85));
+      transition: transform .35s, border-color .35s, box-shadow .35s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .channel-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -65px;
+      bottom: -75px;
+      background: var(--card-glow, rgba(85,231,244,.15));
+      filter: blur(35px);
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    .channel-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(85,231,244,.55);
+      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+    }
+
+    .channel-card:hover::before {
+      transform: scale(1.6);
+    }
+
+    .channel-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(85,231,244,.1);
+      border: 1px solid rgba(85,231,244,.2);
+      font-size: 23px;
+      margin-bottom: 23px;
+    }
+
+    .channel-card h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .channel-card p {
+      color: var(--contact-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .channel-arrow {
+      position: absolute;
+      right: 25px;
+      top: 28px;
+      color: var(--contact-cyan);
+      font-size: 21px;
+      transition: .3s;
+    }
+
+    .channel-card:hover .channel-arrow {
+      transform: translate(4px,-4px);
+    }
+
+    /* Message studio */
+
+    .message-section {
+      padding: 15px 0 110px;
+    }
+
+    .message-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .message-aside, .message-form-card {
+      border: 1px solid var(--contact-border);
+      border-radius: 24px;
+      background: var(--contact-panel);
+      backdrop-filter: blur(18px);
+    }
+
+    .message-aside {
+      padding: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-aside::after {
+      content: "✳";
+      position: absolute;
+      font-size: 180px;
+      right: -35px;
+      bottom: -65px;
+      color: rgba(85,231,244,.045);
+      animation: rotate 35s linear infinite;
+    }
+
+    .message-aside h3 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 18px 0;
+    }
+
+    .message-aside p {
+      color: var(--contact-muted);
+      line-height: 1.85;
+      font-size: 14px;
+    }
+
+    .aside-points {
+      margin-top: 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .aside-point {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #dbe6f8;
+      font-size: 13px;
+    }
+
+    .aside-point span {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: rgba(85,231,244,.1);
+      border-radius: 9px;
+    }
+
+    .message-form-card {
+      padding: 35px;
+    }
+
+    .form-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .form-topline h3 {
+      font-size: 23px;
+    }
+
+    .form-tag {
+      color: var(--contact-cyan);
+      font: 10px "DM Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    .form-field {
+      margin-bottom: 19px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      color: #c5d2e8;
+      margin-bottom: 9px;
+    }
+
+    .form-field input, .form-field textarea, .form-field select {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid rgba(139,164,205,.2);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(5,12,26,.72);
+      color: white;
+      font: 14px "Space Grotesk", sans-serif;
+      transition: border-color .25s, box-shadow .25s;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--contact-cyan);
+      box-shadow: 0 0 0 3px rgba(85,231,244,.09);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 145px;
+    }
+
+    .form-field select option {
+      background: #101b30;
+    }
+
+    .form-submit {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .form-hint {
+      font-size: 11px;
+      line-height: 1.6;
+      color: #8190a9;
+      margin-top: 14px;
+    }
+
+    /* Final banner */
+
+    .final-cta {
+      margin: 0 auto 100px;
+      padding: 55px 35px;
+      text-align: center;
+      border-radius: 25px;
+      border: 1px solid rgba(85,231,244,.22);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(85,231,244,.12), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(167,139,250,.15), transparent 35%),
+        rgba(17,27,48,.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -1.5px;
+      margin: 15px 0;
+    }
+
+    .final-cta p {
+      max-width: 600px;
+      margin: 0 auto 25px;
+      color: var(--contact-muted);
+      line-height: 1.8;
+    }
+
+    .final-cta .contact-btn {
+      display: inline-flex;
+    }
+
+    .contact-footer {
+      padding: 25px 0 35px;
+      border-top: 1px solid var(--contact-border);
+      color: #8190a9;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .contact-footer a {
+      color: var(--contact-cyan);
+      text-decoration: none;
+    }
+
+    /* Reveal animations */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes blink {
+      50% { opacity: .35; }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes glowPulse {
+      to { transform: scale(1.35); opacity: .55; }
+    }
+
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-17px) rotate(2deg); }
+    }
+
+    @keyframes chipFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(-25deg); }
+      50% { transform: rotate(-65deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 46%, 50%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(.12); }
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid, .message-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-hero {
+        padding-top: 75px;
+      }
+
+      .character-scene {
+        height: 390px;
+      }
+
+      .channels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-title {
+        font-size: 3.35rem;
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .channel-card {
+        min-height: 185px;
+      }
+
+      .message-aside, .message-form-card {
+        padding: 24px;
+      }
+
+      .orbit.one { width: 280px; height: 280px; }
+      .orbit.two { width: 330px; height: 210px; }
+      .float-chip { font-size: 10px; padding: 9px 11px; }
+      .chip-a { left: -3px; }
+      .chip-b { right: -3px; }
+      .final-cta { padding: 40px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <canvas id="particles"></canvas>
 
-<canvas id="particles"></canvas>
+  <header class="navbar">
+    <div class="nav-container">
+      <h1 class="logo glow">Nidhish</h1>
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<header class="navbar">
-<div class="nav-container">
+  <main class="contact-page">
 
-<h1 class="logo glow">Nidhish</h1>
+    <!-- HERO -->
+    <section class="contact-hero">
+      <div class="contact-wrap hero-grid">
 
-<button id="themeToggle" class="theme-btn">
-🌙
-</button>
+        <div class="reveal">
+          <div class="eyebrow">
+            <span class="status-light"></span>
+            OPEN TO MEANINGFUL CONNECTIONS
+          </div>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="projects.html">Projects</a>
-<a href="skills.html">Skills</a>
-<a href="certifications.html">Certifications</a>
-<a href="contact.html" class="active">Contact</a>
-</nav>
+          <h1 class="hero-title">
+            Have an idea?<br>
+            <span class="gradient">Let's connect.</span>
+          </h1>
 
-</div>
-</header>
+          <p class="hero-description">
+            Great things often begin with a simple conversation.
+            Whether you're a recruiter, developer, mentor or someone
+            with an exciting idea, I'd love to hear from you.
+          </p>
 
-<section class="section">
+          <div class="hero-actions">
+            <a href="#message" class="contact-btn primary">Start a conversation ↗</a>
+            <a href="mailto:nidhishj100@gmail.com" class="contact-btn secondary">✉ Email me</a>
+          </div>
 
-<div class="container">
+          <div class="hero-note">
+            BUILDING · LEARNING · COLLABORATING
+          </div>
+        </div>
 
-<h1 class="page-title">
-<span class="number">06.</span> Contact Me
-</h1>
+        <div class="character-scene reveal">
+          <div class="scene-glow"></div>
+          <div class="orbit one"><span class="orbit-dot"></span></div>
+          <div class="orbit two"></div>
 
-<p class="section-subtitle">
+          <div class="float-chip chip-a"><span>✦</span> Hello there!</div>
+          <div class="float-chip chip-b"><span>⌘</span> Let's build</div>
+          <div class="float-chip chip-c"><span>↗</span> New ideas welcome</div>
 
-Interested in internships, software development opportunities, collaborations, research projects, or technical discussions? Feel free to connect with me.
+          <div class="robot" aria-label="Animated friendly robot character">
+            <div class="robot-antenna"></div>
+            <div class="robot-ear left"></div>
+            <div class="robot-ear right"></div>
+            <div class="robot-head">
+              <div class="robot-face">
+                <span class="robot-eye"></span>
+                <span class="robot-eye"></span>
+                <span class="robot-mouth"></span>
+              </div>
+            </div>
+            <div class="robot-arm left"></div>
+            <div class="robot-arm right"></div>
+            <div class="robot-body"></div>
+          </div>
 
-</p>
+          <div class="robot-caption">YOUR FRIENDLY DIGITAL CONNECTION ASSISTANT</div>
+        </div>
 
-<br>
+      </div>
+    </section>
 
-<div class="contact-container">
+    <!-- CONTACT CHANNELS -->
+    <section class="channels-section">
+      <div class="contact-wrap">
 
-<div class="contact-card">
-<h3>📧 Email</h3>
-<p>nidhishj100@gmail.com</p>
-<a href="mailto:nidhishj100@gmail.com" class="btn btn-primary">
-Send Email
-</a>
-</div>
+        <div class="section-heading reveal">
+          <span class="section-kicker">01 / FIND ME ONLINE</span>
+          <h2>Choose your connection.</h2>
+          <p>Reach me through any of these channels. I'm always glad to connect with people who love technology, creativity and building useful things.</p>
+        </div>
 
-<div class="contact-card">
-<h3>💻 GitHub</h3>
-<p>github.com/nidhishj100</p>
-<a href="https://github.com/nidhishj100"
-target="_blank"
-class="btn btn-primary">
-Visit GitHub
-</a>
-</div>
+        <div class="channels-grid">
 
-<div class="contact-card">
-<h3>🔗 LinkedIn</h3>
-<p>linkedin.com/in/nidhishj100</p>
-<a href="https://www.linkedin.com/in/nidhishj100"
-target="_blank"
-class="btn btn-primary">
-Visit LinkedIn
-</a>
-</div>
+          <a class="channel-card reveal" href="mailto:nidhishj100@gmail.com" style="--card-glow:rgba(85,231,244,.2)">
+            <span class="channel-arrow">↗</span>
+            <div class="channel-icon">✉️</div>
+            <h3>Email</h3>
+            <p>nidhishj100@gmail.com</p>
+          </a>
 
-<div class="contact-card">
-<h3>📄 Resume</h3>
-<p>View Professional Resume</p>
-<a href="https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing"
-target="_blank"
-class="btn btn-primary">
-View Resume
-</a>
-</div>
+          <a class="channel-card reveal" href="https://www.linkedin.com/in/nidhishj100" target="_blank" rel="noopener noreferrer" style="--card-glow:rgba(75,135,255,.2)">
+            <span class="channel-arrow">↗</span>
+            <div class="channel-icon">💼</div>
+            <h3>LinkedIn</h3>
+            <p>Let's connect professionally and share ideas.</p>
+          </a>
 
-<div class="contact-card">
-<h3>📱 Phone</h3>
-<p>+91 6282350214</p>
-<a href="tel:+916282350214"
-class="btn btn-primary">
-Call Now
-</a>
-</div>
+          <a class="channel-card reveal" href="https://github.com/nidhishj100" target="_blank" rel="noopener noreferrer" style="--card-glow:rgba(167,139,250,.2)">
+            <span class="channel-arrow">↗</span>
+            <div class="channel-icon">⌘</div>
+            <h3>GitHub</h3>
+            <p>Explore my projects, experiments and code.</p>
+          </a>
 
-<div class="contact-card">
-<h3>📍 Location</h3>
-<p>India</p>
-<p>Available for internships and entry-level opportunities.</p>
-</div>
+          <a class="channel-card reveal" href="tel:+916282350214" style="--card-glow:rgba(90,230,170,.2)">
+            <span class="channel-arrow">↗</span>
+            <div class="channel-icon">📱</div>
+            <h3>Phone</h3>
+            <p>+91 6282350214</p>
+          </a>
 
-</div>
+          <a class="channel-card reveal" href="https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="--card-glow:rgba(255,190,100,.2)">
+            <span class="channel-arrow">↗</span>
+            <div class="channel-icon">📄</div>
+            <h3>Resume</h3>
+            <p>View my academic and professional profile.</p>
+          </a>
 
-<br><br>
-<div class="pro-card">
+          <div class="channel-card reveal" style="--card-glow:rgba(167,139,250,.2)">
+            <div class="channel-icon">🌍</div>
+            <h3>Location</h3>
+            <p>Kerala, India · Connected with opportunities everywhere.</p>
+          </div>
 
-<h2 style="margin-bottom:20px;">
-Send Me a Message
-</h2>
-<form id="contactForm">
+        </div>
+      </div>
+    </section>
 
-<input
-id="name"
-type="text"
-placeholder="Your Name"
-required
->
+    <!-- MESSAGE STUDIO -->
+    <section class="message-section" id="message">
+      <div class="contact-wrap">
 
-<input
-id="email"
-type="email"
-placeholder="Your Email"
-required
->
+        <div class="section-heading reveal">
+          <span class="section-kicker">02 / MESSAGE STUDIO</span>
+          <h2>Tell me what's on your mind.</h2>
+          <p>Have an opportunity, project idea or question? Write a message below and open it directly in your email application.</p>
+        </div>
 
-<textarea
-id="message"
-placeholder="Write your message..."
-rows="6"
-required>
-</textarea>
+        <div class="message-layout">
 
-<button
-type="submit"
-class="btn btn-primary">
-Send Message
-</button>
+          <div class="message-aside reveal">
+            <span class="section-kicker">A LITTLE NOTE</span>
+            <h3>Every great collaboration starts with a hello.</h3>
+            <p>
+              I'm interested in meaningful opportunities where I can
+              contribute, learn from others and turn ideas into practical
+              solutions.
+            </p>
 
-</form>
+            <div class="aside-points">
+              <div class="aside-point"><span>🚀</span> Internships & career opportunities</div>
+              <div class="aside-point"><span>💡</span> Project collaborations</div>
+              <div class="aside-point"><span>💻</span> Software & technology discussions</div>
+              <div class="aside-point"><span>🤝</span> Networking & mentorship</div>
+            </div>
+          </div>
 
-</div>
+          <div class="message-form-card reveal">
+            <div class="form-topline">
+              <h3>Write a message</h3>
+              <span class="form-tag">NEW MESSAGE / 001</span>
+            </div>
 
-<br><br>
-<h2 class="section-title">
-Professional Profile
-</h2>
+            <form id="contactForm">
+              <div class="form-field">
+                <label for="name">YOUR NAME</label>
+                <input id="name" name="name" type="text" placeholder="What should I call you?" required>
+              </div>
 
-<div class="grid">
+              <div class="form-field">
+                <label for="email">YOUR EMAIL</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+              </div>
 
-<div class="pro-card">
-<h2>🎓 Education</h2>
-<p>
-B.E. Computer Science and Engineering
-<br>
-Dhanalakshmi Srinivasan College of Engineering, Coimbatore
-</p>
-</div>
+              <div class="form-field">
+                <label for="subject">WHAT'S THIS ABOUT?</label>
+                <select id="subject" name="subject" required>
+                  <option value="" disabled selected>Select a topic</option>
+                  <option>Internship Opportunity</option>
+                  <option>Project Collaboration</option>
+                  <option>Software Development</option>
+                  <option>Technical Discussion</option>
+                  <option>Networking</option>
+                  <option>Other</option>
+                </select>
+              </div>
 
-<div class="pro-card">
-<h2>📊 Academic Profile</h2>
-<p>
-CGPA: 8.0
-<br>
-Graduation Year: 2026
-</p>
-</div>
+              <div class="form-field">
+                <label for="messageText">YOUR MESSAGE</label>
+                <textarea id="messageText" name="message" placeholder="Hey Nidhish, I wanted to reach out about..." required></textarea>
+              </div>
 
-<div class="pro-card">
-<h2>🚀 Experience</h2>
-<p>
-4+ Internships
-<br>
-2+ Major Projects
-<br>
-8+ Certifications
-</p>
-</div>
+              <button type="submit" class="contact-btn primary form-submit">
+                Send message via email ↗
+              </button>
 
-</div>
+              <p class="form-hint">
+                Your email app will open with the message prepared. Nothing is stored or sent to a server by this form.
+              </p>
+            </form>
+          </div>
 
-<br><br>
+        </div>
+      </div>
+    </section>
 
-<div class="pro-card">
+    <!-- FINAL CTA -->
+    <section class="contact-wrap">
+      <div class="final-cta reveal">
+        <span class="section-kicker">03 / THE NEXT STEP</span>
+        <h2>Let's make something <span class="gradient">remarkable.</span></h2>
+        <p>
+          One conversation could lead to a great project, a new opportunity
+          or an idea worth building. Don't hesitate to reach out.
+        </p>
+        <a href="mailto:nidhishj100@gmail.com" class="contact-btn primary">
+          Say hello to Nidhish ↗
+        </a>
+      </div>
+    </section>
 
-<h2>Let's Connect</h2>
+  </main>
 
-<p style="margin-top:20px; line-height:1.8; color:var(--muted);">
+  <footer class="contact-footer">
+    <p>Designed with curiosity & code · <a href="index.html">Nidhish J</a> · © 2026</p>
+  </footer>
 
-I am actively seeking opportunities in Software Development,
-Full Stack Development, Artificial Intelligence,
-Cloud Computing, and related technology domains.
+  <script src="js/script.js"></script>
+  <script src="js/portfolio-cms.js"></script>
 
-If you are a recruiter, industry professional,
-research collaborator, or fellow developer,
-I would be happy to connect and discuss potential opportunities.
+  <script>
+    // Reveal elements when they enter the screen
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-</p>
+    document.querySelectorAll(".reveal").forEach((element, index) => {
+      element.style.transitionDelay = `${(index % 3) * 90}ms`;
+      revealObserver.observe(element);
+    });
 
-</div>
+    // Prepare an email from the contact form
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
 
-</div>
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("messageText").value.trim();
 
-</section>
-<footer class="footer">
-<div class="footer-container">
-<div>
-<h2>Nidhish J</h2>
-<p>CSE | AI | IoT | Robotics</p>
-</div>
+      if (!name || !email || !subject || !message) {
+        alert("Please complete all fields before sending.");
+        return;
+      }
 
-<div>
-<h3>Quick Links</h3>
-<a href="index.html">Home</a>
-<a href="projects.html">Projects</a>
-</div>
+      const emailSubject = encodeURIComponent(`${subject} — from ${name}`);
+      const emailBody = encodeURIComponent(
+        `Hello Nidhish,\n\n${message}\n\nRegards,\n${name}\n${email}`
+      );
 
-<div>
-<h3>Contact</h3>
-<p>Email: nidhishj100@gmail.com</p>
-<p>Phone: 6282350214</p>
-</div>
-</div>
+      window.location.href =
+        `mailto:nidhishj100@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+    });
 
-<p class="copy">© 2026 Nidhish J | All Rights Reserved</p>
-</footer>
+    // Animated ambient particles
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationFrame;
 
-<script src="js/script.js"></script>
-    <script src="js/portfolio-cms.js"></script>
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      particles = Array.from({
+        length: Math.min(65, Math.floor(window.innerWidth / 18))
+      }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 1.7 + .4,
+        speed: Math.random() * .35 + .1,
+        drift: (Math.random() - .5) * .25,
+        alpha: Math.random() * .5 + .15
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      particles.forEach(p => {
+        p.y -= p.speed;
+        p.x += p.drift;
+
+        if (p.y < -5) {
+          p.y = window.innerHeight + 5;
+          p.x = Math.random() * window.innerWidth;
+        }
+
+        if (p.x < 0) p.x = window.innerWidth;
+        if (p.x > window.innerWidth) p.x = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(110, 210, 255, ${p.alpha})`;
+        ctx.fill();
+      });
+
+      animationFrame = requestAnimationFrame(drawParticles);
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function startParticles() {
+      cancelAnimationFrame(animationFrame);
+      if (!reduceMotion.matches) drawParticles();
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      startParticles();
+    });
+
+    reduceMotion.addEventListener?.("change", startParticles);
+
+    resizeCanvas();
+    startParticles();
+  </script>
 </body>
 </html>
