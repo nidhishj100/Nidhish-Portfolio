@@ -1,183 +1,972 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skills | Nidhish J</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Skills & Technologies | Nidhish J</title>
+  <meta name="description" content="Technical skills, development tools and technologies explored by Nidhish J, Computer Science Engineering student.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    .skills-page {
+      --skill-text: var(--text, #f2f5ff);
+      --skill-muted: var(--muted, #9ba7bd);
+      --skill-line: var(--border, rgba(255,255,255,.1));
+      --skill-panel: var(--card, rgba(255,255,255,.035));
+      --skill-cyan: var(--accent, #00e5ff);
+      --skill-purple: var(--accent2, #a78bfa);
+    }
+
+    .skills-page main {
+      overflow: hidden;
+    }
+
+    .skills-page .container {
+      max-width: 1160px;
+    }
+
+    /* HERO */
+
+    .skills-hero {
+      position: relative;
+      padding: 95px 0 65px;
+      isolation: isolate;
+    }
+
+    .skills-hero::before {
+      content: "";
+      position: absolute;
+      top: -210px;
+      right: -180px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, var(--glow2, rgba(130,80,255,.15)), transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .skills-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--skill-cyan);
+      font: 12px 'Space Grotesk', sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .skills-eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--skill-cyan);
+    }
+
+    .skills-heading {
+      max-width: 850px;
+      color: var(--skill-text);
+      font: 800 clamp(45px, 7vw, 78px)/1.08 'Syne', sans-serif;
+      letter-spacing: -.055em;
+      margin-bottom: 24px;
+    }
+
+    .skills-heading span {
+      background: linear-gradient(110deg, var(--skill-cyan), var(--skill-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .skills-intro {
+      max-width: 730px;
+      color: var(--skill-muted);
+      font: 400 clamp(15px, 1.5vw, 18px)/1.9 'Poppins', sans-serif;
+    }
+
+    .skills-intro strong {
+      color: var(--skill-text);
+    }
+
+    .skills-hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 38px;
+      padding-top: 19px;
+      border-top: 1px solid var(--skill-line);
+      color: var(--skill-muted);
+      font: 12px 'Space Grotesk', sans-serif;
+    }
+
+    .skills-hero-bottom span:first-child {
+      color: var(--skill-cyan);
+    }
+
+    /* SECTION STRUCTURE */
+
+    .skills-section {
+      padding: 60px 0;
+    }
+
+    .skills-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 28px;
+    }
+
+    .skills-kicker {
+      color: var(--skill-cyan);
+      font: 11px 'Space Grotesk', sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .skills-title {
+      color: var(--skill-text);
+      font: 800 clamp(29px, 4vw, 42px)/1.15 'Syne', sans-serif;
+      letter-spacing: -.04em;
+      margin: 0;
+    }
+
+    .skills-description {
+      max-width: 420px;
+      color: var(--skill-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* CORE SKILL CARDS */
+
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .core-card {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--skill-line);
+      border-radius: 16px;
+      background: var(--skill-panel);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .core-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--skill-cyan);
+    }
+
+    .core-card::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      bottom: -75px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,.09), transparent 70%);
+      pointer-events: none;
+    }
+
+    .core-number {
+      color: var(--skill-purple);
+      font: 11px 'Space Grotesk', sans-serif;
+      letter-spacing: .08em;
+      margin-bottom: 22px;
+    }
+
+    .core-card h3 {
+      color: var(--skill-text);
+      font: 700 22px 'Syne', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .core-card p {
+      color: var(--skill-muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 19px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tags span {
+      padding: 8px 11px;
+      border: 1px solid var(--skill-line);
+      border-radius: 6px;
+      color: var(--skill-cyan);
+      font: 12px 'Space Grotesk', sans-serif;
+      background: rgba(0,229,255,.025);
+    }
+
+    /* TECHNOLOGY GROUPS */
+
+    .tech-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tech-panel {
+      padding: 27px;
+      border: 1px solid var(--skill-line);
+      border-radius: 15px;
+      background: var(--skill-panel);
+    }
+
+    .tech-panel h3 {
+      color: var(--skill-text);
+      font: 700 19px 'Syne', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .tech-panel > p {
+      color: var(--skill-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tech-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 0;
+      border-top: 1px solid var(--skill-line);
+    }
+
+    .tech-item strong {
+      color: var(--skill-text);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .tech-item span {
+      color: var(--skill-muted);
+      font: 11px 'Space Grotesk', sans-serif;
+      text-align: right;
+    }
+
+    /* DOMAIN STRIP */
+
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .domain-card {
+      padding: 24px;
+      border: 1px solid var(--skill-line);
+      border-radius: 14px;
+      background: var(--skill-panel);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+
+    .domain-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--skill-purple);
+    }
+
+    .domain-index {
+      color: var(--skill-purple);
+      font: 11px 'Space Grotesk', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .domain-card h3 {
+      color: var(--skill-text);
+      font: 700 18px 'Syne', sans-serif;
+      margin-bottom: 9px;
+    }
+
+    .domain-card p {
+      color: var(--skill-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* PROJECT CONNECTION */
+
+    .evidence-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .evidence-card {
+      padding: 23px;
+      border: 1px solid var(--skill-line);
+      border-radius: 13px;
+      background: var(--skill-panel);
+    }
+
+    .evidence-card small {
+      display: block;
+      color: var(--skill-cyan);
+      font: 11px 'Space Grotesk', sans-serif;
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+
+    .evidence-card h3 {
+      color: var(--skill-text);
+      font: 700 17px 'Syne', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .evidence-card p {
+      color: var(--skill-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* LEARNING */
+
+    .learning-card {
+      position: relative;
+      padding: clamp(25px, 5vw, 45px);
+      border: 1px solid var(--skill-line);
+      border-radius: 17px;
+      background:
+        radial-gradient(circle at 95% 0%, var(--glow2, rgba(130,80,255,.12)), transparent 42%),
+        var(--skill-panel);
+    }
+
+    .learning-card h2 {
+      max-width: 650px;
+      color: var(--skill-text);
+      font: 800 clamp(28px, 4vw, 39px)/1.2 'Syne', sans-serif;
+      letter-spacing: -.04em;
+      margin-bottom: 14px;
+    }
+
+    .learning-card > p {
+      max-width: 730px;
+      color: var(--skill-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .learning-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .learning-tags span {
+      padding: 9px 13px;
+      border: 1px solid var(--skill-line);
+      border-radius: 7px;
+      color: var(--skill-purple);
+      font: 12px 'Space Grotesk', sans-serif;
+    }
+
+    /* CTA */
+
+    .skills-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding: 28px;
+      border: 1px solid var(--skill-line);
+      border-radius: 15px;
+      background: var(--skill-panel);
+    }
+
+    .skills-cta h3 {
+      color: var(--skill-text);
+      font: 700 21px 'Syne', sans-serif;
+      margin-bottom: 7px;
+    }
+
+    .skills-cta p {
+      color: var(--skill-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .skills-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 1px solid var(--skill-cyan);
+      border-radius: 7px;
+      color: var(--skill-cyan);
+      font: 600 13px 'Space Grotesk', sans-serif;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .skills-cta a:hover {
+      background: var(--skill-cyan);
+      color: #06101c;
+    }
+
+    /* REVEAL */
+
+    .skill-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .skill-reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .skills-hero {
+        padding: 70px 0 50px;
+      }
+
+      .skills-section-head {
+        display: block;
+      }
+
+      .skills-description {
+        margin-top: 12px;
+      }
+
+      .domain-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .skills-hero {
+        padding: 52px 0 38px;
+      }
+
+      .skills-heading {
+        font-size: clamp(43px, 12vw, 62px);
+      }
+
+      .skills-section {
+        padding: 43px 0;
+      }
+
+      .core-grid,
+      .tech-layout,
+      .domain-grid,
+      .evidence-list {
+        grid-template-columns: 1fr;
+      }
+
+      .core-card,
+      .tech-panel {
+        padding: 22px;
+      }
+
+      .skills-hero-bottom {
+        flex-direction: column;
+      }
+
+      .tech-item {
+        align-items: flex-start;
+      }
+
+      .skills-cta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skill-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .core-card,
+      .domain-card {
+        transition: none;
+      }
+    }
+  </style>
 </head>
-<body>
-    <canvas id="particles"></canvas>
 
-    <header class="navbar">
-        <div class="nav-container">
-            <h1 class="logo glow">NJ<span class="dot">.</span></h1>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="projects.html">Projects</a>
-                <a href="skills.html" class="active">Skills</a>
-                <a href="certifications.html">Certifications</a>
-                <a href="contact.html">Contact</a>
-            </nav>
+<body class="skills-page">
+
+  <canvas id="particles"></canvas>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-container">
+
+      <h1 class="logo glow">Nidhish <span class="dot">J</span></h1>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="certifications.html">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle colour theme">🌙</button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="skills-hero">
+      <div class="container">
+
+        <div class="skills-eyebrow skill-reveal">
+          THE TECHNOLOGY TOOLKIT
         </div>
-    </header>
 
-    <main class="section">
+        <h1 class="skills-heading skill-reveal">
+          Skills that turn<br>
+          ideas into <span>solutions.</span>
+        </h1>
 
-<div class="container">
+        <p class="skills-intro skill-reveal">
+          My technical toolkit is built through academic learning,
+          internships and hands-on projects. I focus on understanding
+          the fundamentals, applying them to real problems and
+          continuously improving how I build software.
+        </p>
 
-<h1 class="page-title">
-<span class="number">04.</span> Skills
-</h1>
+        <div class="skills-hero-bottom skill-reveal">
+          <span>01 — Technical capabilities</span>
+          <span>Learn · Build · Improve</span>
+        </div>
 
-<p class="section-subtitle">
+      </div>
+    </section>
 
-A collection of technical, development, design, and professional skills developed through academic projects, internships, certifications, and continuous learning.
+    <!-- CORE DEVELOPMENT -->
+    <section class="skills-section">
+      <div class="container">
 
-</p>
+        <div class="skills-section-head skill-reveal">
+          <div>
+            <p class="skills-kicker">01 / CORE DEVELOPMENT</p>
+            <h2 class="skills-title">My development foundation.</h2>
+          </div>
 
-<br>
+          <p class="skills-description">
+            The core programming and development areas I use
+            to understand problems and build applications.
+          </p>
+        </div>
 
-<h2 class="section-title">Programming Languages</h2>
+        <div class="core-grid">
 
-<div class="grid">
+          <article class="core-card skill-reveal">
+            <div class="core-number">CORE_01</div>
+            <h3>Programming Languages</h3>
+            <p>
+              Building programming fundamentals, logical thinking,
+              object-oriented concepts and application logic.
+            </p>
+            <div class="skill-tags">
+              <span>Java</span>
+              <span>Python</span>
+              <span>C</span>
+              <span>JavaScript</span>
+              <span>C#</span>
+            </div>
+          </article>
 
-<div class="pro-card">
-<h3>Java</h3>
-<p>Object-Oriented Programming, problem solving, and application development.</p>
-</div>
+          <article class="core-card skill-reveal">
+            <div class="core-number">CORE_02</div>
+            <h3>Web Development</h3>
+            <p>
+              Creating responsive interfaces and interactive
+              web experiences with a focus on usability.
+            </p>
+            <div class="skill-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Django</span>
+              <span>WordPress</span>
+            </div>
+          </article>
 
-<div class="pro-card">
-<h3>Python</h3>
-<p>Automation, scripting, AI concepts, and data processing.</p>
-</div>
+          <article class="core-card skill-reveal">
+            <div class="core-number">CORE_03</div>
+            <h3>Database & Data</h3>
+            <p>
+              Working with structured data, database concepts
+              and application data management.
+            </p>
+            <div class="skill-tags">
+              <span>MongoDB</span>
+              <span>PostgreSQL</span>
+              <span>Data Management</span>
+              <span>Data Analysis</span>
+            </div>
+          </article>
 
-<div class="pro-card">
-<h3>C Programming</h3>
-<p>Programming fundamentals and logical problem solving.</p>
-</div>
+          <article class="core-card skill-reveal">
+            <div class="core-number">CORE_04</div>
+            <h3>Development Workflow</h3>
+            <p>
+              Managing source code, building projects,
+              debugging and working with development environments.
+            </p>
+            <div class="skill-tags">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>Vercel</span>
+            </div>
+          </article>
 
-<div class="pro-card">
-<h3>JavaScript</h3>
-<p>Interactive web development and dynamic user interfaces.</p>
-</div>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <!-- TOOLS & PLATFORMS -->
+    <section class="skills-section">
+      <div class="container">
 
-<br><br>
+        <div class="skills-section-head skill-reveal">
+          <div>
+            <p class="skills-kicker">02 / TOOLS & PLATFORMS</p>
+            <h2 class="skills-title">Tools I work with.</h2>
+          </div>
+        </div>
 
-<h2 class="section-title">Web Development</h2>
+        <div class="tech-layout">
 
-<div class="grid">
+          <article class="tech-panel skill-reveal">
+            <h3>Development & Design</h3>
+            <p>Tools for creating, designing and managing digital products.</p>
 
-<div class="pro-card">
-<h3>HTML5</h3>
-<p>Modern semantic web page structure and responsive layouts.</p>
-</div>
+            <div class="tech-list">
+              <div class="tech-item">
+                <strong>Visual Studio Code</strong>
+                <span>Code editor</span>
+              </div>
+              <div class="tech-item">
+                <strong>Git & GitHub</strong>
+                <span>Version control</span>
+              </div>
+              <div class="tech-item">
+                <strong>Figma</strong>
+                <span>UI / UX design</span>
+              </div>
+              <div class="tech-item">
+                <strong>WordPress</strong>
+                <span>Website development</span>
+              </div>
+              <div class="tech-item">
+                <strong>Vercel</strong>
+                <span>Web deployment</span>
+              </div>
+            </div>
+          </article>
 
-<div class="pro-card">
-<h3>CSS3</h3>
-<p>Responsive design, animations, and professional UI styling.</p>
-</div>
+          <article class="tech-panel skill-reveal">
+            <h3>Technology Platforms</h3>
+            <p>Platforms and environments explored through projects and learning.</p>
 
-<div class="pro-card">
-<h3>JavaScript</h3>
-<p>Client-side functionality and interactive web applications.</p>
-</div>
+            <div class="tech-list">
+              <div class="tech-item">
+                <strong>Unity</strong>
+                <span>3D / XR development</span>
+              </div>
+              <div class="tech-item">
+                <strong>Blender</strong>
+                <span>3D modelling</span>
+              </div>
+              <div class="tech-item">
+                <strong>Vuforia</strong>
+                <span>Augmented reality</span>
+              </div>
+              <div class="tech-item">
+                <strong>IBM Cloud</strong>
+                <span>Cloud platform exposure</span>
+              </div>
+              <div class="tech-item">
+                <strong>Google Earth Engine</strong>
+                <span>Geospatial analysis</span>
+              </div>
+            </div>
+          </article>
 
-</div>
+        </div>
+      </div>
+    </section>
 
-<br><br>
+    <!-- TECHNOLOGY DOMAINS -->
+    <section class="skills-section">
+      <div class="container">
 
-<h2 class="section-title">Emerging Technologies</h2>
+        <div class="skills-section-head skill-reveal">
+          <div>
+            <p class="skills-kicker">03 / AREAS OF EXPLORATION</p>
+            <h2 class="skills-title">Beyond traditional development.</h2>
+          </div>
 
-<div class="grid">
+          <p class="skills-description">
+            Technology domains that expand the kind of problems
+            I can explore and the solutions I can build.
+          </p>
+        </div>
 
-<div class="pro-card">
-<h3>Artificial Intelligence</h3>
-<p>AI concepts, intelligent systems, and machine learning fundamentals.</p>
-</div>
+        <div class="domain-grid">
 
-<div class="pro-card">
-<h3>Cloud Computing</h3>
-<p>Cloud fundamentals and deployment concepts.</p>
-</div>
+          <article class="domain-card skill-reveal">
+            <div class="domain-index">DOMAIN_01</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+              AI fundamentals, intelligent applications,
+              prompt optimization and machine learning concepts.
+            </p>
+          </article>
 
-<div class="pro-card">
-<h3>Internet of Things (IoT)</h3>
-<p>Connected devices, sensors, and smart system concepts.</p>
-</div>
+          <article class="domain-card skill-reveal">
+            <div class="domain-index">DOMAIN_02</div>
+            <h3>Cloud Computing</h3>
+            <p>
+              Cloud fundamentals, platform services,
+              deployment concepts and cloud architecture learning.
+            </p>
+          </article>
 
-</div>
+          <article class="domain-card skill-reveal">
+            <div class="domain-index">DOMAIN_03</div>
+            <h3>AR / VR & Unity</h3>
+            <p>
+              Interactive 3D environments, Unity development,
+              augmented reality and immersive experiences.
+            </p>
+          </article>
 
-<br><br>
+          <article class="domain-card skill-reveal">
+            <div class="domain-index">DOMAIN_04</div>
+            <h3>Internet of Things</h3>
+            <p>
+              Connected devices, sensors and smart-system
+              concepts explored through internship learning.
+            </p>
+          </article>
 
-<h2 class="section-title">Design & Tools</h2>
+          <article class="domain-card skill-reveal">
+            <div class="domain-index">DOMAIN_05</div>
+            <h3>UI / UX Design</h3>
+            <p>
+              User-centered thinking, interface design,
+              wireframing and usability principles.
+            </p>
+          </article>
 
-<div class="grid">
+          <article class="domain-card skill-reveal">
+            <div class="domain-index">DOMAIN_06</div>
+            <h3>Geospatial Technology</h3>
+            <p>
+              Satellite imagery, environmental monitoring
+              and geospatial analysis using Google Earth Engine.
+            </p>
+          </article>
 
-<div class="pro-card">
-<h3>UI/UX Design</h3>
-<p>User-centered design principles and interface design.</p>
-</div>
+        </div>
+      </div>
+    </section>
 
-<div class="pro-card">
-<h3>Figma</h3>
-<p>Wireframing, prototyping, and interface design workflows.</p>
-</div>
+    <!-- SKILLS IN ACTION -->
+    <section class="skills-section">
+      <div class="container">
 
-<div class="pro-card">
-<h3>GitHub</h3>
-<p>Version control, project management, and collaboration.</p>
-</div>
+        <div class="skills-section-head skill-reveal">
+          <div>
+            <p class="skills-kicker">04 / PRACTICAL APPLICATION</p>
+            <h2 class="skills-title">Skills in action.</h2>
+          </div>
 
-<div class="pro-card">
-<h3>IBM Cloud</h3>
-<p>Cloud platform services and project deployment.</p>
-</div>
+          <p class="skills-description">
+            Technical knowledge becomes more meaningful
+            when it is applied to real projects.
+          </p>
+        </div>
 
-<div class="pro-card">
-<h3>VS Code</h3>
-<p>Development environment and coding workflow.</p>
-</div>
+        <div class="evidence-list">
 
-</div>
+          <article class="evidence-card skill-reveal">
+            <small>PROJECT_01 · IMMERSIVE TECHNOLOGY</small>
+            <h3>VR Public Speaking & Interview Trainer</h3>
+            <p>
+              Unity, C#, Blender and Meta Quest 3 concepts
+              applied to an immersive confidence-training experience.
+            </p>
+          </article>
 
-<br><br>
+          <article class="evidence-card skill-reveal">
+            <small>PROJECT_02 · AUGMENTED REALITY</small>
+            <h3>AR Medicinal Plant Identifier</h3>
+            <p>
+              Unity, Vuforia and 3D modelling concepts
+              used to explore interactive plant identification.
+            </p>
+          </article>
 
-<h2 class="section-title">Currently Learning</h2>
+          <article class="evidence-card skill-reveal">
+            <small>PROJECT_03 · HEALTHCARE TECHNOLOGY</small>
+            <h3>SafeRx Prescription Verifier</h3>
+            <p>
+              Healthcare-focused application development
+              and IBM technology exposure applied to prescription verification.
+            </p>
+          </article>
 
-<div class="grid">
+          <article class="evidence-card skill-reveal">
+            <small>PROJECT_04 · ENVIRONMENTAL TECHNOLOGY</small>
+            <h3>Deforestation Detection</h3>
+            <p>
+              Google Earth Engine, satellite imagery and
+              web technologies explored for environmental monitoring.
+            </p>
+          </article>
 
-<div class="pro-card">
-<h3>Full Stack Development</h3>
-</div>
+        </div>
+      </div>
+    </section>
 
-<div class="pro-card">
-<h3>Cloud Technologies</h3>
-</div>
+    <!-- CONTINUOUS LEARNING -->
+    <section class="skills-section">
+      <div class="container">
 
-<div class="pro-card">
-<h3>AI Applications</h3>
-</div>
+        <div class="learning-card skill-reveal">
+          <p class="skills-kicker">05 / ALWAYS EVOLVING</p>
 
-<div class="pro-card">
-<h3>Software Engineering Practices</h3>
-</div>
+          <h2>Learning today. Building for tomorrow.</h2>
 
-</div>
+          <p>
+            Technology keeps evolving, and so do I. I am focused
+            on strengthening my software engineering fundamentals,
+            developing stronger full-stack applications, improving
+            database and cloud knowledge, and exploring practical AI
+            applications.
+          </p>
 
-</div>
+          <div class="learning-tags">
+            <span>Advanced Full Stack Development</span>
+            <span>Software Engineering</span>
+            <span>Cloud Technologies</span>
+            <span>AI Applications</span>
+            <span>Database Design</span>
+          </div>
+        </div>
 
-</main>
+      </div>
+    </section>
 
-    <footer class="footer">
-        <p>&copy; 2026 Nidhish J | All Rights Reserved</p>
-    </footer>
+    <!-- CTA -->
+    <section class="skills-section">
+      <div class="container">
 
-    <script src="js/script.js"></script>
-    <script src="js/portfolio-cms.js"></script>
+        <div class="skills-cta skill-reveal">
+          <div>
+            <h3>Want to see these skills in practice?</h3>
+            <p>Explore my projects, development journey and technical work.</p>
+          </div>
+
+          <a href="projects.html">Explore Projects ↗</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-left">
+        <h2>Nidhish J<span class="dot">.</span></h2>
+        <p>Computer Science Engineering · Developer · Curious Builder</p>
+      </div>
+
+      <div class="footer-center">
+        <h4>Navigation</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="certifications.html">Certifications</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <h4>Say hello</h4>
+        <p>nidhishj100@gmail.com</p>
+        <p>India</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Nidhish J | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll(".skill-reveal");
+
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach(el => el.classList.add("show"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      elements.forEach(el => observer.observe(el));
+    });
+  </script>
+
 </body>
 </html>
