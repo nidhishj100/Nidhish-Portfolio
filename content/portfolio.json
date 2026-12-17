@@ -52,6 +52,16 @@
   ],
   "projects": [
     {
+      "title": "AR Medicinal Plant Identifier – Healthcare App",
+      "icon": "🪴",
+      "description": "As an Assistant Project Developer, built an AR app recognizing plant images and rendering 3D models with healthcare info",
+      "status": "Completed ",
+      "technologies": [
+        "Unity, Vigoria Engine , C#"
+      ],
+      "image": "/uploads/photo-output.jpeg"
+    },
+    {
       "title": "SafeRx Prescription Verifier",
       "icon": "💊",
       "image": "",
@@ -82,14 +92,14 @@
       "live_url": ""
     },
     {
-      "title": "AR Medicinal Plant Identifier – Healthcare App",
-      "icon": "🪴",
-      "description": "As an Assistant Project Developer, built an AR app recognizing plant images and rendering 3D models with healthcare info",
+      "title": "VR Public Speaking & Interview Confidence Trainer",
+      "image": "/uploads/photo-output.jpeg",
+      "icon": "",
+      "description": "Building an immersive VR practice platform on Meta Quest simulating a live audience or interview panel for real confidence",
       "status": "Completed ",
       "technologies": [
-        "Unity, Vigoria Engine , C#"
-      ],
-      "image": "/uploads/photo-output.jpeg"
+        "VR Meta Quest 3, Unity , C# , Blender"
+      ]
     }
   ],
   "internships": [
