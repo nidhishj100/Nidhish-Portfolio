@@ -127,19 +127,22 @@
       "role": "Unity Game Development Intern",
       "organization": "Fusion VR, Coimbatore",
       "duration": "June 2026",
-      "description": "Built interactive 3D environments and game mechanics using Unity Engine and C# scripting for immersive VR experiences."
+      "description": "Built interactive 3D environments and game mechanics using Unity Engine and C# scripting for immersive VR experiences.",
+      "logo": "/uploads/img_4662.jpeg"
     },
     {
       "role": "Data Management Intern",
       "organization": "Institution of Green Engineers (IGEN)",
       "duration": "Jan 2026 – Dec 2026",
-      "description": "Streamlined structured and unstructured dataset processing to aid database integrity constraints and rapid asset retrieval."
+      "description": "Streamlined structured and unstructured dataset processing to aid database integrity constraints and rapid asset retrieval.",
+      "logo": "/uploads/img_4664.jpeg"
     },
     {
       "role": "UI/UX Design Intern",
       "organization": "Shrishti Campus, Technopark",
       "duration": "Dec 2025",
-      "description": "Engineered mid-to-high fidelity wireframes and interactive mobile layout prototypes using Figma."
+      "description": "Engineered mid-to-high fidelity wireframes and interactive mobile layout prototypes using Figma.",
+      "logo": "/uploads/img_4663.jpeg"
     },
     {
       "role": "AI with Robotics Intern",
@@ -156,14 +159,28 @@
   ],
   "achievements": [
     {
+      "title": "Best Creative Project Award – IEI Project Expo 2026",
+      "description": "3rd Prize , Best Creative Project Award – IEI Project Expo 2026, Hindustan College of Engineering and Technology, Coimbatore and the price distribution was held at PSG College of technology, Coimbatore on the 59th engineers day . ",
+      "image": "/uploads/img_4654.jpeg",
+      "date": "15th September 2026 -59th Engineers Day"
+    },
+    {
+      "title": "IEEE Technical Quiz - 1st Prize",
+      "description": "1st Prize, IEEE Technical Quiz – Dhanalakshmi Srinivasan College of Engineering, Coimbatore",
+      "date": "29th August 2026",
+      "image": "/uploads/img_4655.jpeg"
+    },
+    {
       "title": "First Prize – Paper Presentation",
       "icon": "🥇",
-      "description": "Deforestation Detection using Google Earth Engine at JCT College of Engineering, Coimbatore."
+      "description": "Deforestation Detection using Google Earth Engine at JCT College of Engineering, Coimbatore.",
+      "image": "/uploads/img_4656.jpeg"
     },
     {
       "title": "Third Prize – Poster Presentation",
       "icon": "🏆",
-      "description": "Recognized for an innovative technical poster presentation and project demonstration."
+      "description": "Recognized for an innovative technical poster presentation and project demonstration.",
+      "image": "/uploads/img_4657.jpeg"
     },
     {
       "title": "Rajya Puraskar Award",
@@ -172,14 +189,21 @@
       "image": "/uploads/5467e37c-090a-4ab2-bb43-0d8f1b90453c.jpeg"
     },
     {
-      "title": "Pinnacle Award",
-      "icon": "🏅",
-      "description": "Recognized as Best Organizer for leadership and event management."
-    },
-    {
       "title": "True Blue Award",
       "icon": "⭐",
-      "description": "Awarded for dedication, discipline, and contribution to institutional activities."
+      "description": "Awarded for dedication, discipline, and contribution to institutional activities.",
+      "image": "/uploads/img_4661.jpeg"
+    },
+    {
+      "title": "Pinnacle Award",
+      "icon": "🏅",
+      "description": "Recognized as Best Organizer for leadership and event management.",
+      "image": "/uploads/9c08e6d8-d54a-4457-86a2-9ea5086388bb.jpeg"
+    },
+    {
+      "title": "SHRI PRANLAL DEVKARAN NANJEE AWARD",
+      "description": "SHRI PRANLAL DEVKARAN NANJEE AWARD FOR EXCELLENCE IN HARMONIOUS BEHAVIOUR For the year 2021-2022 from amongst the pupils of Class IX & X of Bhavan's Vidya Mandir, Chithali, Palakkad",
+      "image": "/uploads/img_4665.jpeg"
     }
   ],
   "skills": [
