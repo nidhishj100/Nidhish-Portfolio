@@ -3,68 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Nidhish J | Computer Science Engineer | Full Stack Developer</title>
-
-    <meta name="description" content="Nidhish J — Computer Science Engineering student exploring Full Stack Development, AI, IoT, Cloud Computing and emerging technologies.">
-
-    <meta name="theme-color" content="#071329">
-
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <title>Nidhish J | Computer Science Engineering Student | Full Stack Developer</title>
+    <meta name="description" content="Portfolio of Nidhish J — Computer Science Engineering student building across Full Stack Development, AI, IoT, and Cloud Computing.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* =========================================
-           HOMEPAGE — NIDHISH J
-           Responsive futuristic robot experience
-        ========================================= */
+        /* HOME PAGE STYLES */
 
-        :root {
-            --robot-cyan: var(--accent, #00e5ff);
-            --robot-violet: var(--accent2, #7c3aed);
-            --robot-pink: var(--accent3, #f472b6);
+        .stat-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin: 70px 0 0;
         }
 
-        html {
-            scroll-behavior: smooth;
+        .stat-box {
+            text-align: center;
+            padding: 26px 16px;
         }
 
-        body {
-            overflow-x: hidden;
+        .stat-box .stat-num {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
         }
 
-        .hero-right {
-            min-width: 0;
-            width: 100%;
+        .stat-box .stat-label {
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: 0.04em;
+            color: var(--muted);
         }
 
-        /* HERO LAYOUT */
-
-        .hero-container {
-            align-items: center;
+        .scroll-cue {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 36px;
+            border: 2px solid rgba(0, 229, 255, 0.35);
+            border-radius: 99px;
+            display: flex;
+            justify-content: center;
+            padding-top: 7px;
         }
 
-        .hero-left {
-            min-width: 0;
+        .scroll-cue span {
+            width: 4px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 99px;
+            animation: scrollDot 1.6s ease-in-out infinite;
         }
 
-        .hero-left .tagline {
-            max-width: 650px;
-            line-height: 1.9;
+        @keyframes scrollDot {
+            0% { opacity: 1; transform: translateY(0); }
+            70% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 0; transform: translateY(0); }
         }
 
-        .hero-cta {
+        @media (max-width: 960px) {
+            .scroll-cue { display: none; }
+        }
+
+        .focus-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
         }
 
-        /* =========================================
-           ROBOT LAB
-        ========================================= */
+        .focus-pills span {
+            background: rgba(124, 58, 237, 0.08);
+            color: var(--accent3);
+            border: 1px solid rgba(244, 114, 182, 0.20);
+            padding: 7px 16px;
+            border-radius: 99px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.03em;
+        }
+
+        .featured-project .project-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .featured-project .project-status {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .featured-project h3 { font-size: 20px; }
+        .featured-project p { margin-top: 4px; }
+
+        .view-all-link {
+            display: block;
+            text-align: center;
+            margin-top: 32px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+        }
+
+        .view-all-link:hover { letter-spacing: 0.06em; }
+
+        .cta-banner {
+            position: relative;
+            text-align: center;
+            padding: 70px 32px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background:
+                radial-gradient(ellipse 70% 100% at 50% 0%, rgba(0,229,255,0.10), transparent),
+                rgba(11, 21, 48, 0.55);
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: 34px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .cta-sub {
+            color: var(--muted);
+            max-width: 480px;
+            margin: 0 auto 30px;
+            font-size: 15px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* FUTURISTIC ROBOT HERO */
+
+        .hero-right { min-width: 0; }
 
         .hero-lab {
+            --robot-cyan: var(--accent);
+            --robot-violet: var(--accent2);
+            --robot-pink: var(--accent3);
             position: relative;
             isolation: isolate;
             width: min(100%, 510px);
@@ -81,14 +196,8 @@
             width: 78%;
             aspect-ratio: 1;
             border-radius: 50%;
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(0,229,255,.18),
-                    rgba(124,58,237,.10) 42%,
-                    transparent 72%
-                );
-            filter: blur(16px);
+            background: radial-gradient(circle, rgba(0,229,255,.13), rgba(124,58,237,.08) 42%, transparent 72%);
+            filter: blur(12px);
             animation: labGlow 5s ease-in-out infinite alternate;
             z-index: -2;
         }
@@ -97,24 +206,16 @@
             position: absolute;
             inset: 9% 2%;
             border-radius: 50%;
-            background:
-                repeating-radial-gradient(
-                    circle,
-                    transparent 0 29px,
-                    rgba(0,229,255,.075) 30px 31px,
-                    transparent 32px 58px
-                );
+            background: repeating-radial-gradient(circle, transparent 0 29px, rgba(0,229,255,.075) 30px 31px, transparent 32px 58px);
             mask-image: radial-gradient(circle, #000 35%, transparent 72%);
-            -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+            opacity: .8;
             animation: gridTurn 36s linear infinite;
             z-index: -1;
         }
 
-        /* ORBITAL RINGS */
-
         .orbit {
             position: absolute;
-            border: 1px solid rgba(0,229,255,.25);
+            border: 1px solid rgba(0,229,255,.24);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -130,7 +231,7 @@
             width: 72%;
             height: 62%;
             transform: rotate(54deg);
-            border-color: rgba(124,58,237,.38);
+            border-color: rgba(124,58,237,.35);
             animation: orbitSpin 24s linear infinite reverse;
         }
 
@@ -139,7 +240,7 @@
             height: 78%;
             transform: rotate(-12deg);
             border-style: dashed;
-            border-color: rgba(244,114,182,.22);
+            border-color: rgba(244,114,182,.2);
             animation: orbitSpin 42s linear infinite;
         }
 
@@ -162,7 +263,7 @@
             right: -4px;
         }
 
-        /* ROBOT */
+        /* ROBOT BODY */
 
         .robot-stage {
             position: relative;
@@ -171,18 +272,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            animation: robotFloat 5.2s ease-in-out infinite;
             transform-style: preserve-3d;
             z-index: 3;
-        }
-
-        .robot-float {
-            position: relative;
-            width: 230px;
-            height: 310px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: robotFloat 5.2s ease-in-out infinite;
         }
 
         .robot-shadow {
@@ -193,7 +285,7 @@
             left: 50%;
             transform: translateX(-50%);
             border-radius: 50%;
-            background: rgba(0,229,255,.25);
+            background: rgba(0,229,255,.22);
             filter: blur(13px);
             animation: shadowPulse 5.2s ease-in-out infinite;
         }
@@ -237,11 +329,9 @@
             width: 152px;
             height: 112px;
             border-radius: 38px 38px 31px 31px;
-            background: linear-gradient(145deg,#243b65,#111d3c 62%,#0a142c);
+            background: linear-gradient(145deg,#243b65 0%,#111d3c 62%,#0a142c 100%);
             border: 2px solid rgba(0,229,255,.72);
-            box-shadow:
-                inset 0 2px 18px rgba(0,229,255,.15),
-                0 0 25px rgba(0,229,255,.16);
+            box-shadow: inset 0 2px 18px rgba(0,229,255,.15),0 0 25px rgba(0,229,255,.16);
             animation: headSway 7s ease-in-out infinite;
         }
 
@@ -284,12 +374,9 @@
             height: 22px;
             border-radius: 50%;
             background: linear-gradient(180deg,#b9fbff,var(--robot-cyan));
-            box-shadow:
-                0 0 13px rgba(0,229,255,.95),
-                0 0 28px rgba(0,229,255,.4);
+            box-shadow: 0 0 13px rgba(0,229,255,.95),0 0 28px rgba(0,229,255,.4);
             animation: eyeBlink 5.8s infinite;
             position: relative;
-            transition: translate .12s ease;
         }
 
         .robot-eye::after {
@@ -301,6 +388,7 @@
             background: white;
             top: 3px;
             left: 4px;
+            opacity: .9;
         }
 
         .robot-mouth {
@@ -336,9 +424,7 @@
             border-radius: 25px 25px 32px 32px;
             background: linear-gradient(145deg,#263f6c,#101d3b 66%,#0b1530);
             border: 2px solid rgba(0,229,255,.58);
-            box-shadow:
-                inset 0 0 24px rgba(0,229,255,.1),
-                0 8px 25px rgba(0,0,0,.2);
+            box-shadow: inset 0 0 24px rgba(0,229,255,.1),0 8px 25px rgba(0,0,0,.2);
         }
 
         .robot-core {
@@ -351,7 +437,7 @@
             border-radius: 50%;
             border: 1px solid rgba(0,229,255,.8);
             background: radial-gradient(circle,rgba(0,229,255,.35),rgba(124,58,237,.15) 58%,#0b1730 70%);
-            box-shadow: 0 0 20px rgba(0,229,255,.32);
+            box-shadow: 0 0 20px rgba(0,229,255,.32),inset 0 0 12px rgba(0,229,255,.3);
             display: grid;
             place-items: center;
         }
@@ -437,7 +523,7 @@
             bottom: 1px;
             left: 50%;
             transform: translateX(-50%);
-            font: 9px monospace;
+            font: 9px var(--font-mono);
             letter-spacing: .22em;
             color: var(--robot-cyan);
             white-space: nowrap;
@@ -445,12 +531,11 @@
 
         /* FLOATING TECHNOLOGY LABELS */
 
-        .float-chip,
-        .hud-card {
+        .float-chip, .hud-card {
             position: absolute;
             z-index: 5;
             border: 1px solid rgba(0,229,255,.25);
-            background: rgba(5,13,32,.82);
+            background: rgba(5,13,32,.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             box-shadow: 0 12px 35px rgba(0,0,0,.2);
@@ -459,7 +544,7 @@
 
         [data-theme="light"] .float-chip,
         [data-theme="light"] .hud-card {
-            background: rgba(245,250,255,.9);
+            background: rgba(245,250,255,.86);
             color: #17233e;
             border-color: rgba(14,165,233,.28);
         }
@@ -467,7 +552,7 @@
         .float-chip {
             padding: 9px 12px;
             border-radius: 12px;
-            font: 10px monospace;
+            font: 10px var(--font-mono);
             letter-spacing: .04em;
             display: flex;
             align-items: center;
@@ -478,9 +563,10 @@
         .float-chip b {
             font-size: 15px;
             color: var(--robot-cyan);
+            font-weight: 700;
         }
 
-        .chip-ai { top: 12%; left: 0; }
+        .chip-ai { top: 12%; left: 0; animation-delay: -1s; }
         .chip-code { top: 22%; right: -1%; animation-delay: -3s; }
         .chip-iot { bottom: 23%; left: -2%; animation-delay: -2s; }
         .chip-vr { bottom: 12%; right: 2%; animation-delay: -4s; }
@@ -490,7 +576,7 @@
         .hud-card {
             border-radius: 13px;
             padding: 12px 14px;
-            font: 9px monospace;
+            font: 9px var(--font-mono);
             letter-spacing: .04em;
         }
 
@@ -528,16 +614,15 @@
         .hud-bars i {
             display: block;
             width: 7px;
-            height: 45%;
             border-radius: 4px 4px 1px 1px;
             background: linear-gradient(var(--robot-cyan),var(--robot-violet));
             animation: barDance 1.6s ease-in-out infinite alternate;
         }
 
-        .hud-bars i:nth-child(2) { animation-delay: -.4s; }
-        .hud-bars i:nth-child(3) { animation-delay: -.8s; }
-        .hud-bars i:nth-child(4) { animation-delay: -.2s; }
-        .hud-bars i:nth-child(5) { animation-delay: -1s; }
+        .hud-bars i:nth-child(2) { height: 75%; animation-delay: -.4s; }
+        .hud-bars i:nth-child(3) { height: 95%; animation-delay: -.8s; }
+        .hud-bars i:nth-child(4) { height: 55%; animation-delay: -.2s; }
+        .hud-bars i:nth-child(5) { height: 85%; animation-delay: -1s; }
 
         .signal-dot {
             display: inline-block;
@@ -548,8 +633,6 @@
             box-shadow: 0 0 9px #39f6a5;
             margin-right: 6px;
         }
-
-        /* PROFILE TAG */
 
         .portrait-tag {
             position: absolute;
@@ -562,10 +645,10 @@
             padding: 7px 12px 7px 7px;
             border: 1px solid rgba(0,229,255,.28);
             border-radius: 40px;
-            background: rgba(5,13,32,.86);
+            background: rgba(5,13,32,.82);
             backdrop-filter: blur(12px);
             color: #eaf4ff;
-            font: 10px monospace;
+            font: 10px var(--font-mono);
             box-shadow: 0 10px 25px rgba(0,0,0,.22);
         }
 
@@ -579,7 +662,7 @@
         }
 
         [data-theme="light"] .portrait-tag {
-            background: rgba(245,250,255,.92);
+            background: rgba(245,250,255,.9);
             color: #17233e;
         }
 
@@ -588,168 +671,80 @@
             top: 50%;
             left: -3%;
             transform: translateY(-50%) rotate(-90deg);
-            font: 8px monospace;
+            font: 8px var(--font-mono);
             letter-spacing: .28em;
             color: var(--muted);
             opacity: .8;
         }
 
-        /* =========================================
-           OTHER HOMEPAGE COMPONENTS
-        ========================================= */
+        /* ORIGINAL HIGHLIGHTED PROFILE IMAGE — PRESERVED */
 
-        .stat-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-            gap: 16px;
-            margin: 70px 0 0;
+        .profile-feature {
+            position: absolute;
+            z-index: 4;
+            left: 3%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 188px;
+            height: 258px;
+            padding: 7px;
+            border-radius: 25px;
+            background: linear-gradient(145deg,rgba(0,229,255,.9),rgba(124,58,237,.88),rgba(244,114,182,.75));
+            box-shadow: 0 0 0 1px rgba(255,255,255,.12),0 18px 55px rgba(0,0,0,.38),0 0 35px rgba(0,229,255,.24);
         }
 
-        .stat-box {
-            text-align: center;
-            padding: 26px 16px;
-        }
-
-        .stat-box .stat-num {
-            font-family: var(--font-display);
-            font-size: 32px;
-            font-weight: 800;
-            background: linear-gradient(135deg,var(--accent),var(--accent2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-        }
-
-        .stat-box .stat-label {
-            margin-top: 8px;
-            font-family: var(--font-mono);
-            font-size: 11.5px;
-            color: var(--muted);
-        }
-
-        .focus-pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .focus-pills span {
-            background: rgba(124,58,237,.08);
-            color: var(--accent3);
-            border: 1px solid rgba(244,114,182,.2);
-            padding: 7px 16px;
-            border-radius: 99px;
-            font-family: var(--font-mono);
-            font-size: 12px;
-        }
-
-        .featured-project .project-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .featured-project .project-status {
-            font-family: var(--font-mono);
-            font-size: 10.5px;
-            color: var(--accent);
-            border: 1px solid rgba(0,229,255,.25);
-            padding: 4px 10px;
-            border-radius: 99px;
-        }
-
-        .featured-project h3 { font-size: 20px; }
-        .featured-project p { margin-top: 4px; }
-
-        .view-all-link {
-            display: block;
-            text-align: center;
-            margin-top: 32px;
-            font-family: var(--font-mono);
-            font-size: 13px;
-            color: var(--accent);
-            text-decoration: none;
-            transition: .3s ease;
-        }
-
-        .view-all-link:hover {
-            letter-spacing: .06em;
-        }
-
-        .cta-banner {
-            position: relative;
-            text-align: center;
-            padding: 70px 32px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            background:
-                radial-gradient(ellipse 70% 100% at 50% 0%,rgba(0,229,255,.10),transparent),
-                rgba(11,21,48,.55);
-            overflow: hidden;
-        }
-
-        .cta-banner::before {
+        .profile-feature::before {
             content: "";
             position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 240px;
-            height: 1px;
-            background: linear-gradient(90deg,transparent,var(--accent),transparent);
+            inset: -8px;
+            border: 1px solid rgba(0,229,255,.28);
+            border-radius: 31px;
+            animation: profileHalo 4s ease-in-out infinite;
+            pointer-events: none;
         }
 
-        .cta-title {
-            font-family: var(--font-display);
-            font-size: clamp(25px,4vw,34px);
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 12px;
+        .profile-feature img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            border-radius: 19px;
+            border: 1px solid rgba(255,255,255,.22);
         }
 
-        .cta-sub {
-            color: var(--muted);
-            max-width: 480px;
-            margin: 0 auto 30px;
-            font-size: 15px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .scroll-cue {
+        .profile-feature-label {
             position: absolute;
-            bottom: 28px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 22px;
-            height: 36px;
-            border: 2px solid rgba(0,229,255,.35);
-            border-radius: 99px;
-            display: flex;
-            justify-content: center;
-            padding-top: 7px;
+            left: 13px;
+            right: 13px;
+            bottom: 14px;
+            padding: 9px 10px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 12px;
+            background: rgba(5,13,32,.78);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font: 9px var(--font-mono);
+            letter-spacing: .12em;
+            text-align: left;
         }
 
-        .scroll-cue span {
-            width: 4px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 99px;
-            animation: scrollDot 1.6s ease-in-out infinite;
+        .profile-feature-label strong {
+            display: block;
+            color: #72f3ff;
+            font-size: 12px;
+            letter-spacing: .08em;
+            margin-top: 3px;
         }
 
-        /* =========================================
-           ANIMATIONS
-        ========================================= */
+        .robot-stage { transform: translateX(72px) scale(.82); }
+
+        /* ANIMATIONS */
+
+        @keyframes profileHalo {
+            0%,100% { opacity: .45; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.025); }
+        }
 
         @keyframes robotFloat {
             0%,100% { transform: translateY(0) rotate(-1deg); }
@@ -773,8 +768,8 @@
         }
 
         @keyframes antennaBlink {
-            0%,100% { opacity: 1; }
-            50% { opacity: .5; }
+            0%,100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: .5; transform: translateX(-50%) scale(.75); }
         }
 
         @keyframes corePulse {
@@ -783,21 +778,13 @@
         }
 
         @keyframes armWave {
-            0%,100% { rotate: 0deg; }
-            50% { rotate: 11deg; }
+            0%,100% { transform: rotate(13deg); }
+            50% { transform: rotate(24deg); }
         }
 
-        @keyframes gridTurn {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes orbitSpin {
-            to { rotate: 360deg; }
-        }
-
-        @keyframes labGlow {
-            to { opacity: .55; scale: 1.08; }
-        }
+        @keyframes gridTurn { to { transform: rotate(360deg); } }
+        @keyframes orbitSpin { to { transform: rotate(360deg); } }
+        @keyframes labGlow { to { opacity: .55; transform: scale(1.08); } }
 
         @keyframes chipDrift {
             0%,100% { translate: 0 0; }
@@ -814,49 +801,49 @@
             to { height: 100%; }
         }
 
-        @keyframes scrollDot {
-            0% { opacity: 1; transform: translateY(0); }
-            70% { opacity: 0; transform: translateY(12px); }
-            100% { opacity: 0; transform: translateY(0); }
-        }
-
-        /* =========================================
-           TABLET RESPONSIVENESS
-        ========================================= */
+        /* TABLET */
 
         @media (max-width: 960px) {
-            .hero-lab {
-                height: 430px;
-                max-width: 460px;
-            }
-
-            .robot-stage {
-                transform: scale(.9);
-            }
-
+            .hero-lab { height: 430px; max-width: 460px; }
+            .profile-feature { width: 158px; height: 222px; left: 2%; }
+            .robot-stage { transform: translateX(58px) scale(.76); }
             .chip-ai { left: 2%; }
             .chip-code { right: 2%; }
-
             .hud-top { right: 12%; }
             .hud-bottom { left: 12%; }
-
-            .scroll-cue { display: none; }
         }
 
-        /* =========================================
-           MOBILE RESPONSIVENESS
-        ========================================= */
+        /* MOBILE */
 
-        @media (max-width: 600px) {
+        @media (max-width: 560px) {
             .hero-lab {
                 height: 365px;
                 max-width: 390px;
-                margin-top: 8px;
+                margin-top: 2px;
+                overflow: visible;
             }
 
-            .robot-stage {
-                transform: scale(.76);
+            .profile-feature {
+                width: 112px;
+                height: 158px;
+                left: 0;
+                padding: 5px;
+                border-radius: 18px;
             }
+
+            .profile-feature img { border-radius: 14px; }
+
+            .profile-feature-label {
+                left: 8px;
+                right: 8px;
+                bottom: 8px;
+                padding: 6px;
+                font-size: 7px;
+            }
+
+            .profile-feature-label strong { font-size: 9px; }
+
+            .robot-stage { transform: translateX(48px) scale(.64); }
 
             .orbit-a { width: 92%; height: 40%; }
             .orbit-b { width: 82%; height: 66%; }
@@ -897,52 +884,21 @@
             }
 
             .lab-caption { display: none; }
-
-            .stat-strip {
-                grid-template-columns: repeat(2,minmax(0,1fr));
-                margin-top: 35px;
-            }
-
-            .stat-box { padding: 20px 10px; }
-
-            .hero-cta {
-                justify-content: center;
-            }
-
-            .cta-banner {
-                padding: 48px 20px;
-            }
         }
 
         @media (max-width: 380px) {
             .hero-lab { height: 330px; }
-
-            .robot-stage {
-                transform: scale(.68);
-            }
-
-            .float-chip {
-                padding: 6px 7px;
-                font-size: 7px;
-            }
-
+            .profile-feature { width: 96px; height: 138px; }
+            .robot-stage { transform: translateX(42px) scale(.57); }
+            .float-chip { padding: 6px 7px; font-size: 7px; }
             .hud-card { display: none; }
-
-            .stat-strip {
-                gap: 10px;
-            }
         }
 
-        /* REDUCED MOTION ACCESSIBILITY */
-
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            .hero-lab *,
+            .hero-lab::before {
+                animation: none !important;
                 scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -952,7 +908,6 @@
 
     <canvas id="particles"></canvas>
 
-    <!-- NAVIGATION -->
     <header class="navbar">
         <div class="nav-container">
 
@@ -969,7 +924,7 @@
                 <a href="contact.html">Contact</a>
             </nav>
 
-            <button id="themeToggle" class="theme-btn" aria-label="Toggle colour theme">
+            <button id="themeToggle" class="theme-btn">
                 🌙
             </button>
 
@@ -978,9 +933,7 @@
 
     <main>
 
-        <!-- =====================================
-             HERO SECTION
-        ====================================== -->
+        <!-- HERO SECTION -->
 
         <section class="hero-section">
             <div class="container">
@@ -1003,7 +956,7 @@
                             Computer Science Engineering student at Dhanalakshmi Srinivasan College
                             of Engineering, Coimbatore — building across Full Stack Development,
                             Artificial Intelligence, Cloud Computing, and UI/UX Design through
-                            internships, projects, and a steady habit of learning by building.
+                            six internships, two live projects, and a steady habit of shipping.
                         </p>
 
                         <div class="hero-cta">
@@ -1014,21 +967,18 @@
 
                             <a href="https://drive.google.com/file/d/1MDJvNUyQqDSdJSYIswV5mEea7pzrSSZ8/view?usp=sharing"
                                target="_blank"
-                               rel="noopener noreferrer"
                                class="btn btn-secondary">
                                 📄 Resume
                             </a>
 
                             <a href="https://github.com/nidhishj100"
                                target="_blank"
-                               rel="noopener noreferrer"
                                class="btn btn-secondary">
                                 💻 GitHub
                             </a>
 
                             <a href="https://www.linkedin.com/in/nidhishj100"
                                target="_blank"
-                               rel="noopener noreferrer"
                                class="btn btn-secondary">
                                 🔗 LinkedIn
                             </a>
@@ -1037,11 +987,11 @@
 
                     </div>
 
-                    <!-- FUTURISTIC ROBOT -->
+                    <!-- ORIGINAL HIGHLIGHTED PHOTO + ANIMATED ROBOT -->
+
                     <div class="hero-right">
 
-                        <div class="hero-lab"
-                             aria-label="Animated futuristic robot with floating technology interfaces">
+                        <div class="hero-lab" aria-label="Animated futuristic robot surrounded by floating technology interface elements">
 
                             <div class="lab-grid"></div>
 
@@ -1053,22 +1003,32 @@
                                 NIDHISH // DIGITAL WORKSHOP
                             </div>
 
-                            <!-- SYSTEM HUD -->
+                            <!-- YOUR ORIGINAL PROFILE IMAGE -->
+                            <div class="profile-feature">
+                                <img src="nidhish-profile.jpg" alt="Nidhish J — profile portrait">
+                                <div class="profile-feature-label">
+                                    PORTFOLIO OWNER
+                                    <strong>NIDHISH J.</strong>
+                                </div>
+                            </div>
+
                             <div class="hud-card hud-top">
                                 <strong>
                                     <span class="signal-dot"></span>
                                     SYSTEM ONLINE
                                 </strong>
-
                                 CREATIVE ENGINE<br>
                                 BUILD / TEST / REPEAT
 
                                 <div class="hud-bars">
-                                    <i></i><i></i><i></i><i></i><i></i>
+                                    <i style="height:45%"></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
                                 </div>
                             </div>
 
-                            <!-- TECHNOLOGY LABELS -->
                             <div class="float-chip chip-ai">
                                 <b>✳</b> AI / ML
                             </div>
@@ -1085,102 +1045,77 @@
                                 <b>◉</b> AR / VR
                             </div>
 
-                            <!-- ROBOT BODY -->
+                            <!-- ROBOT -->
                             <div class="robot-stage">
 
-                                <div class="robot-float">
+                                <div class="robot-shadow"></div>
 
-                                    <div class="robot-shadow"></div>
+                                <div class="robot" id="heroRobot">
 
-                                    <div class="robot" id="heroRobot">
+                                    <div class="robot-antenna"></div>
 
-                                        <div class="robot-antenna"></div>
+                                    <div class="robot-ear left"></div>
+                                    <div class="robot-ear right"></div>
 
-                                        <div class="robot-ear left"></div>
-                                        <div class="robot-ear right"></div>
+                                    <div class="robot-head">
 
-                                        <div class="robot-head">
-
-                                            <div class="robot-face">
-                                                <span class="robot-eye"></span>
-                                                <span class="robot-eye"></span>
-                                                <span class="robot-mouth"></span>
-                                            </div>
-
-                                        </div>
-
-                                        <div class="robot-neck"></div>
-
-                                        <div class="robot-arm left">
-                                            <span class="robot-hand"></span>
-                                        </div>
-
-                                        <div class="robot-arm right">
-                                            <span class="robot-hand"></span>
-                                        </div>
-
-                                        <div class="robot-body">
-
-                                            <div class="robot-core"></div>
-
-                                            <div class="robot-body-lines">
-                                                <i></i><i></i><i></i><i></i>
-                                            </div>
-
-                                        </div>
-
-                                        <div class="robot-leg left"></div>
-                                        <div class="robot-leg right"></div>
-
-                                        <div class="robot-id">
-                                            N J // ASSISTANT UNIT 01
+                                        <div class="robot-face">
+                                            <span class="robot-eye"></span>
+                                            <span class="robot-eye"></span>
+                                            <span class="robot-mouth"></span>
                                         </div>
 
                                     </div>
 
-                                </div>
+                                    <div class="robot-neck"></div>
 
+                                    <div class="robot-arm left">
+                                        <span class="robot-hand"></span>
+                                    </div>
+
+                                    <div class="robot-arm right">
+                                        <span class="robot-hand"></span>
+                                    </div>
+
+                                    <div class="robot-body">
+                                        <div class="robot-core"></div>
+                                        <div class="robot-body-lines">
+                                            <i></i><i></i><i></i><i></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="robot-leg left"></div>
+                                    <div class="robot-leg right"></div>
+
+                                    <div class="robot-id">
+                                        N J // ASSISTANT UNIT 01
+                                    </div>
+
+                                </div>
                             </div>
 
-                            <!-- ACTIVITY HUD -->
                             <div class="hud-card hud-bottom">
                                 <strong>LIVE ACTIVITY</strong>
-
                                 Exploring new ideas...
-
                                 <div style="margin-top:8px;color:var(--robot-pink)">
                                     ●●●
-                                    <span style="opacity:.7">
+                                    <span style="color:inherit;opacity:.7">
                                         curiosity detected
                                     </span>
                                 </div>
                             </div>
 
-                            <!-- YOUR PHOTO -->
-                            <div class="portrait-tag">
-
-                                <img src="nidhish-profile.jpg" alt="Nidhish J">
-
-                                <span>
-                                    BUILT BY<br>
-                                    <b style="color:var(--robot-cyan)">
-                                        NIDHISH J.
-                                    </b>
-                                </span>
-
-                            </div>
-
                         </div>
-
                     </div>
 
                 </div>
 
                 <!-- QUICK STATS -->
+
                 <div class="stat-strip">
 
                     <div class="pro-card stat-box">
-                        <div class="stat-num">7.6</div>
+                        <div class="stat-num">8.1</div>
                         <div class="stat-label">CGPA</div>
                     </div>
 
@@ -1214,9 +1149,7 @@
 
         </section>
 
-        <!-- =====================================
-             CORE DOMAINS
-        ====================================== -->
+        <!-- CORE DOMAINS -->
 
         <section class="section">
             <div class="container">
@@ -1226,7 +1159,7 @@
                 </h2>
 
                 <p class="section-subtitle">
-                    The areas I keep coming back to — across coursework, internships, and side builds.
+                    The four areas I keep coming back to — across coursework, internships, and side builds.
                 </p>
 
                 <div class="grid grid-3">
@@ -1235,8 +1168,8 @@
                         <div class="card-icon">🧠</div>
                         <h3>AI & Machine Learning</h3>
                         <p>
-                            Exploring intelligent systems and ML fundamentals, from predictive
-                            models to AI-assisted automation.
+                            Exploring intelligent systems and ML fundamentals,
+                            from predictive models to AI-assisted automation.
                         </p>
                     </div>
 
@@ -1244,8 +1177,8 @@
                         <div class="card-icon">🌐</div>
                         <h3>IoT & Edge Computing</h3>
                         <p>
-                            Designing sensor networks, microcontroller pipelines, and
-                            cloud-connected monitoring dashboards.
+                            Designing sensor networks, microcontroller pipelines,
+                            and live cloud-connected monitoring dashboards.
                         </p>
                     </div>
 
@@ -1253,8 +1186,8 @@
                         <div class="card-icon">💻</div>
                         <h3>Full Stack Development</h3>
                         <p>
-                            Building end-to-end web platforms with HTML, CSS, JavaScript,
-                            Java, and Python — from UI to backend logic.
+                            Building end-to-end web platforms with HTML, CSS,
+                            JavaScript, Java, and Python — UI through to backend logic.
                         </p>
                     </div>
 
@@ -1271,9 +1204,7 @@
             </div>
         </section>
 
-        <!-- =====================================
-             FEATURED PROJECTS
-        ====================================== -->
+        <!-- FEATURED PROJECTS -->
 
         <section class="section">
             <div class="container">
@@ -1283,7 +1214,7 @@
                 </h2>
 
                 <p class="section-subtitle">
-                    Selected builds exploring technology, healthcare, and environmental challenges.
+                    Academic and industry-backed builds solving real healthcare and environmental problems.
                 </p>
 
                 <div class="grid">
@@ -1323,8 +1254,8 @@
 
                         <p>
                             A web-based environmental monitoring platform that identifies
-                            and tracks deforestation activity through accessible,
-                            data-driven visuals.
+                            and tracks deforestation activity, built to raise awareness
+                            through accessible, data-driven visuals.
                         </p>
 
                         <div class="tech-tags">
@@ -1345,9 +1276,7 @@
             </div>
         </section>
 
-        <!-- =====================================
-             PROFESSIONAL EXPERIENCE
-        ====================================== -->
+        <!-- PROFESSIONAL EXPERIENCE -->
 
         <section class="section">
             <div class="container">
@@ -1357,7 +1286,8 @@
                 </h2>
 
                 <p class="section-subtitle">
-                    Learning through practical exposure across technology, design, and data.
+                    Six internships across full stack, AI, IoT, design, and data —
+                    each one teaching a different slice of the stack.
                 </p>
 
                 <div class="grid">
@@ -1367,8 +1297,8 @@
                         <h3>Project Data Management Intern</h3>
                         <p>
                             IGEN • 1 Year<br>
-                            Supporting structured and unstructured dataset processing,
-                            database integrity, and organised asset retrieval.
+                            Streamlined structured and unstructured dataset processing
+                            to support database integrity and rapid asset retrieval.
                         </p>
                     </div>
 
@@ -1377,7 +1307,7 @@
                         <h3>UI/UX Design Intern</h3>
                         <p>
                             Shrishti Campus Technopark • 15 Days<br>
-                            Exploring wireframes, interface design, and interactive
+                            Engineered mid-to-high fidelity wireframes and interactive
                             mobile prototypes using Figma.
                         </p>
                     </div>
@@ -1387,8 +1317,8 @@
                         <h3>AI & Robotics Intern</h3>
                         <p>
                             Robomatic, Coimbatore<br>
-                            Exploring machine learning integration with autonomous
-                            robotic systems and automation.
+                            Integrated ML algorithms with autonomous robotic hardware
+                            for automation and obstacle-evasion mapping.
                         </p>
                     </div>
 
@@ -1397,8 +1327,8 @@
                         <h3>IoT Intern</h3>
                         <p>
                             Industrial Training Program<br>
-                            Working with microcontroller architectures, sensor
-                            networks, and cloud-connected dashboards.
+                            Built IoT automation systems across microcontroller
+                            architectures, sensor networks, and live cloud dashboards.
                         </p>
                     </div>
 
@@ -1407,9 +1337,7 @@
             </div>
         </section>
 
-        <!-- =====================================
-             ACHIEVEMENTS
-        ====================================== -->
+        <!-- ACHIEVEMENTS -->
 
         <section class="section">
             <div class="container">
@@ -1457,7 +1385,7 @@
                     <div class="pro-card">
                         <div class="card-icon">☁️</div>
                         <h3>NPTEL</h3>
-                        <p>Cloud Computing</p>
+                        <p>Cloud Computing Certified</p>
                     </div>
 
                     <div class="pro-card">
@@ -1477,9 +1405,7 @@
             </div>
         </section>
 
-        <!-- =====================================
-             CONTACT CTA
-        ====================================== -->
+        <!-- CONTACT CTA -->
 
         <section class="section" style="padding-top:0;">
             <div class="container">
@@ -1491,8 +1417,8 @@
                     </h2>
 
                     <p class="cta-sub">
-                        Open to internships, collaborations, and Full Stack / AI projects.
-                        Reach out — let's create something meaningful.
+                        Open to internships, collaborations, and full stack / AI projects.
+                        Reach out — I reply fast.
                     </p>
 
                     <div class="cta-buttons">
@@ -1503,7 +1429,6 @@
 
                         <a href="https://github.com/nidhishj100"
                            target="_blank"
-                           rel="noopener noreferrer"
                            class="btn btn-secondary">
                             💻 GitHub
                         </a>
@@ -1517,9 +1442,7 @@
 
     </main>
 
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
+    <!-- FOOTER -->
 
     <footer class="footer">
 
@@ -1549,7 +1472,7 @@
             <div class="footer-right">
                 <h4>Terminal</h4>
                 <p>nidhishj100@gmail.com</p>
-                <p>Kerala, India</p>
+                <p>Kerala , Tamil Nadu || India</p>
             </div>
 
         </div>
@@ -1561,26 +1484,23 @@
     </footer>
 
     <!-- ROBOT EYE TRACKING -->
+
     <script>
         (() => {
-            const lab = document.querySelector(".hero-lab");
-            const robot = document.getElementById("heroRobot");
+            const lab = document.querySelector('.hero-lab');
+            const robot = document.getElementById('heroRobot');
 
-            if (!lab || !robot) return;
+            if (
+                !lab ||
+                !robot ||
+                !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ) return;
 
-            const finePointer = window.matchMedia(
-                "(hover: hover) and (pointer: fine)"
-            );
+            const eyes = robot.querySelectorAll('.robot-eye');
 
-            const reducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            );
+            lab.addEventListener('pointermove', (event) => {
 
-            if (!finePointer.matches || reducedMotion.matches) return;
-
-            const eyes = robot.querySelectorAll(".robot-eye");
-
-            lab.addEventListener("pointermove", (event) => {
                 const rect = lab.getBoundingClientRect();
 
                 const dx =
@@ -1594,20 +1514,23 @@
                 const x = Math.max(-3, Math.min(3, dx * 3));
                 const y = Math.max(-3, Math.min(3, dy * 3));
 
-                eyes.forEach((eye) => {
+                eyes.forEach(eye => {
                     eye.style.translate = `${x}px ${y}px`;
+                });
+
+            });
+
+            lab.addEventListener('pointerleave', () => {
+                eyes.forEach(eye => {
+                    eye.style.translate = '0 0';
                 });
             });
 
-            lab.addEventListener("pointerleave", () => {
-                eyes.forEach((eye) => {
-                    eye.style.translate = "0 0";
-                });
-            });
         })();
     </script>
 
-    <!-- EXISTING SITE SCRIPTS -->
+    <!-- EXISTING WEBSITE SCRIPTS -->
+
     <script src="js/script.js"></script>
     <script src="js/portfolio-cms.js"></script>
 
